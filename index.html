@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Treasure Logs</title>
 <meta name="description" content="Treasure Logs — chop trees, craft axes and chainsaws, hunt animals, tame pets and uncover the treasure hidden in the forest.">
 <meta property="og:title" content="Treasure Logs">
@@ -238,6 +240,59 @@ kbd{background:#fff;border:2px solid #8a4a22;border-bottom-width:4px;border-radi
 .sign{text-align:center;font-weight:900;color:#ffaa00;font-size:20px;margin-top:30px}
 @media (max-width:760px){#hud-stats{width:230px;transform:scale(.9);transform-origin:top left}#objective{top:auto;bottom:100px;max-width:90vw;font-size:12px}#feed{display:none}.cr-main{flex-direction:column}.cr-prev{width:100%}#dialogue{height:200px}.dlg-side{display:none}#dlg-text{font-size:18px}.ovi{flex-direction:column}.ovi b{min-width:0}}
 .warn{display:block;color:#c0392b;font-weight:800}
+/* ===== Update 2 ===== */
+.ghost{opacity:0}
+.hidden-note{background:repeating-linear-gradient(45deg,#f0dcb0,#f0dcb0 8px,#ead2a2 8px,#ead2a2 16px);border:2px dashed #c9a26b;border-radius:8px;padding:8px 12px;font-weight:800;font-size:13px;color:#7a5a3a;margin:6px 0}
+.hidden-note.sp{background:#f6e0f6;border-color:#d8a8e0;color:#7a3a8a}
+.newtag{background:#5aa030;color:#fff;font-size:10px;border-radius:4px;padding:1px 5px;vertical-align:middle;margin-left:4px}
+.row.nextrow{border-color:#9ad060;box-shadow:0 0 0 2px rgba(90,160,48,.25)}
+.ci.more{font-weight:900;font-size:24px;color:#c9a26b;border-style:dashed}
+.pn-vtabs{display:flex;gap:6px;padding:10px 28px 0;flex-wrap:wrap}
+.pn-vtabs button{font-family:inherit;font-weight:800;font-size:14px;color:#d8dce4;background:#2a2e37;border:1px solid #3a3f4a;border-radius:8px;padding:6px 14px;cursor:pointer}
+.pn-vtabs button.on{background:#ffaa00;color:#1f2229;border-color:#ffaa00}
+.pn-badge{display:inline-block;background:#55ff55;color:#123;border-radius:6px;padding:0 6px;font-size:12px;font-weight:900;margin-left:6px;vertical-align:middle}
+/* touch controls */
+#touchui{display:none}
+body.touch #touchui{display:block}
+#joyzone{position:absolute;left:0;bottom:0;width:42%;height:58%;touch-action:none;pointer-events:auto}
+#joy{position:absolute;left:96px;bottom:auto;top:calc(100% - 110px);width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:rgba(255,243,214,.16);border:3px solid rgba(255,243,214,.45);pointer-events:none;opacity:.55;transition:opacity .15s}
+#joy.on{opacity:1}
+#joy-knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3d0,#e2b56c);border:3px solid #6b3a1e;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+#tbtns{position:absolute;right:16px;bottom:16px;width:200px;height:190px;pointer-events:none}
+.tbtn{position:absolute;pointer-events:auto;touch-action:none;width:62px;height:62px;border-radius:50%;font-size:26px;line-height:1;background:linear-gradient(#f7dca0,#e2b56c);border:3px solid #6b3a1e;box-shadow:0 4px 0 #6b3a1e;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;-webkit-tap-highlight-color:transparent}
+.tbtn small{font-family:Nunito,sans-serif;font-size:10px;font-weight:900;color:#5a2e10;max-width:58px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tbtn.chop{right:0;bottom:0;width:96px;height:96px;font-size:40px;background:linear-gradient(#ffe680,#f2b52a)}
+.tbtn.down{transform:translateY(3px);box-shadow:0 1px 0 #6b3a1e;filter:brightness(1.1)}
+.tbtn.dim{opacity:.45}
+#tb-use{right:108px;bottom:4px}
+#tb-tame{right:96px;bottom:84px}
+#tb-acorn{right:22px;bottom:112px}
+body.touch #hotbar{bottom:8px;padding:4px;gap:4px}
+body.touch .hb-slot{width:58px;height:58px}
+body.touch .hb-slot img{width:40px;height:40px;margin-top:-8px}
+body.touch .hb-slot .big{font-size:24px}
+body.touch #prompt{bottom:80px}
+body.touch #feed{bottom:auto;top:190px;width:300px}
+body.touch #game{cursor:default}
+#rotate{display:none}
+@media (orientation:portrait) and (max-width:620px){body.touch:not(.rotate-ok) #rotate{display:flex;position:fixed;inset:0;z-index:70;background:rgba(20,12,6,.94);color:#fff3d6;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:30px;font-weight:800}#rotate div{font-size:64px}}
+@media (max-height:520px),(max-width:900px){
+  #hud-stats{transform:scale(.78);transform-origin:top left}
+  #objective{font-size:12px;padding:4px 12px;top:8px;max-width:38vw}
+  .hbtn{width:38px;height:38px;font-size:18px}
+  #banner .bt{font-size:20px} #banner .bs{font-size:12px} #banner img{width:36px;height:36px}
+  .sb-t{font-size:34px} .sb-in{padding:14px 40px}
+  #dialogue{height:170px;bottom:8px} #dlg-text{font-size:18px} .dlg-side{width:150px} #dlg-portrait{width:110px;height:103px} .dc{font-size:16px} #dlg-name{font-size:16px}
+  .pn-box{height:96vh;width:98vw} .pn-title{font-size:22px} .pn-head{padding:6px 10px 4px} .pn-body{margin:0 8px 8px;padding:8px}
+  .tab{font-size:12px;padding:4px 8px}
+}
+@media (max-height:520px){ body.touch #feed{display:none} .lg1{font-size:44px} .lg2{font-size:56px} #title{gap:10px} .slot{min-height:180px;width:210px;padding:8px} .btn.big{font-size:15px;padding:7px 16px} }
+.pn-body,.pn-scroll{touch-action:pan-y;-webkit-overflow-scrolling:touch}
+body.touch #hotbar{z-index:3}
+body.touch #joyzone{width:34%;z-index:1}
+.pn-tabwrap{background:transparent;border:none;box-shadow:none;padding:0;margin-bottom:10px}
+.pn-tabwrap .pn-vtabs{padding:0}
+@media (max-width:620px){#banner{width:92vw;padding:8px 12px;top:56px}#banner .bt{font-size:18px}#banner .bs{font-size:12px}}
 
 </style>
 </head>
@@ -249,8 +304,8 @@ kbd{background:#fff;border:2px solid #8a4a22;border-bottom-width:4px;border-radi
   <div id="objective"></div>
   <div id="hud-btns">
     <button class="hbtn" data-act="openInv" title="Inventory (I)">🎒<span>I</span></button>
-    <button class="hbtn" onclick="UI.openPanel('inv','best')" title="Bestiary (B)">📖<span>B</span></button>
-    <button class="hbtn" onclick="UI.openPanel('inv','pets')" title="Pets (P)">🐾<span>P</span></button>
+    <button class="hbtn" id="hb-best" onclick="UI.openPanel('inv','best')" title="Bestiary (B)">📖<span>B</span></button>
+    <button class="hbtn" id="hb-pets" onclick="UI.openPanel('inv','pets')" title="Pets (P)">🐾<span>P</span></button>
     <button class="hbtn" onclick="UI.openPanel('inv','rack')" title="Tool Rack (T)">🪓<span>T</span></button>
     <button class="hbtn" onclick="UI.openPatchNotes()" title="Patch notes (N)">📰<span>N</span></button>
     <button class="hbtn" onclick="UI.togglePause(true)" title="Menu (Esc)">⚙<span>Esc</span></button>
@@ -258,7 +313,18 @@ kbd{background:#fff;border:2px solid #8a4a22;border-bottom-width:4px;border-radi
   <div id="feed"></div>
   <div id="prompt"></div>
   <div id="hotbar"></div>
+  <div id="touchui">
+    <div id="joyzone"></div>
+    <div id="joy"><div id="joy-knob"></div></div>
+    <div id="tbtns">
+      <button id="tb-chop" class="tbtn chop">🪓<small>Chop</small></button>
+      <button id="tb-use" class="tbtn">💬<small>Talk</small></button>
+      <button id="tb-tame" class="tbtn">🐾<small>Tame</small></button>
+      <button id="tb-acorn" class="tbtn">🌰<small>0</small></button>
+    </div>
+  </div>
 </div>
+<div id="rotate"><div>📱↻</div><p>Turn your device sideways for the best view of the forest.</p><button class="btn" id="rotate-ok">Play anyway</button></div>
 <div id="banner"></div>
 <div id="stagebanner"></div>
 
@@ -276,7 +342,10 @@ kbd{background:#fff;border:2px solid #8a4a22;border-bottom-width:4px;border-radi
 
 <script>
 // ================= TREASURE LOGS — GAME DATA =================
-const GAME_VERSION = 'Update 1';
+const GAME_VERSION = 'Update 2';
+const GAME_SUBTITLE = 'The Growing Forest';
+// playable area as a fraction of the full world, per stage — the forest grows as you progress
+const BOUND_F = [0.58, 0.68, 0.78, 0.86, 0.93, 1, 1, 1];
 const WORLD_W = 2600, WORLD_H = 1900;
 const BASE_RESPAWN = 10;
 
@@ -476,18 +545,48 @@ const RARITIES = [
 
 // ---------------- CAMP UPGRADES (Merchant) ----------------
 const UPGRADES = [
-  { id:'maxTrees', name:'More Trees',      icon:'🌳', max:14, base:30,   mult:2.05, desc:l=>`Max trees on the map: ${1+l} → ${2+l}` },
-  { id:'respawn',  name:'Green Thumb',     icon:'🌱', max:10, base:200,  mult:1.9,  desc:l=>`Tree respawn -0.5s (now -${(l*0.5).toFixed(1)}s)` },
-  { id:'haggle',   name:'Timber Haggler',  icon:'💰', max:20, base:120,  mult:1.75, desc:l=>`+5% log sell price (now +${l*5}%)` },
-  { id:'boots',    name:'Swift Boots',     icon:'👢', max:8,  base:250,  mult:2.1,  desc:l=>`+5% movement speed (now +${l*5}%)` },
-  { id:'acorns',   name:'Acorn Magnet',    icon:'🌰', max:8,  base:400,  mult:2.0,  desc:l=>`+15% acorn spawns, +1s acorn power (now +${l*15}%)` },
-  { id:'keenEye',  name:'Keen Eye',        icon:'👁', max:10, base:600,  mult:1.9,  desc:l=>`+10% animal appearance chance (now +${l*10}%)` },
-  { id:'luck',     name:'Lucky Stars',     icon:'⭐', max:10, base:900,  mult:1.9,  desc:l=>`+8% random event chance (now +${l*8}%)` },
-  { id:'toolRack', name:'Bigger Tool Rack',icon:'🪓', max:6,  base:500,  mult:3.0,  desc:l=>`Saved tool slots: ${3+l*2} → ${5+l*2}` },
-  { id:'kennel',   name:'Pet Kennel',      icon:'🐾', max:2,  base:6000, mult:12,   desc:l=>`Active pet slots: ${1+l} → ${2+l}` },
-  { id:'vitality', name:'Hearty Stew',     icon:'❤', max:8,  base:500,  mult:2.2,  desc:l=>`+20 max health (now ${100+l*20})` },
+  { id:'maxTrees', name:'More Trees',      icon:'🌳', max:14, base:30,   mult:2.05, show:()=>true,                         desc:l=>`Max trees on the map: ${1+l} → ${2+l}` },
+  { id:'haggle',   name:'Timber Haggler',  icon:'💰', max:20, base:120,  mult:1.75, show:()=>S.flags.firstSale,            desc:l=>`+5% log sell price (now +${l*5}%)` },
+  { id:'boots',    name:'Swift Boots',     icon:'👢', max:8,  base:250,  mult:2.1,  show:()=>S.chopped>=5,                 desc:l=>`+5% movement speed (now +${l*5}%)` },
+  { id:'respawn',  name:'Green Thumb',     icon:'🌱', max:10, base:200,  mult:1.9,  show:()=>(S.upg.maxTrees||0)>=1,       desc:l=>`Tree respawn -0.5s (now -${(l*0.5).toFixed(1)}s)` },
+  { id:'acorns',   name:'Acorn Magnet',    icon:'🌰', max:8,  base:400,  mult:2.0,  show:()=>S.flags.acorn,                desc:l=>`+15% acorn spawns, +1s acorn power (now +${l*15}%)` },
+  { id:'toolRack', name:'Bigger Tool Rack',icon:'🪓', max:6,  base:500,  mult:3.0,  show:()=>S.flags.crafted,              desc:l=>`Saved tool slots: ${3+l*2} → ${5+l*2}` },
+  { id:'compass',  name:'Lumber Compass',  icon:'🧭', max:1,  base:400,  mult:1,    show:()=>(S.upg.maxTrees||0)>=2,       desc:l=>l?'An arrow points to the nearest tree':'An arrow around you points to the nearest tree' },
+  { id:'luck',     name:'Lucky Stars',     icon:'⭐', max:10, base:900,  mult:1.9,  show:()=>S.flags.event,                desc:l=>`+8% random event chance (now +${l*8}%)` },
+  { id:'nursery',  name:'Sapling Nursery', icon:'🪴', max:5,  base:1500, mult:2.4,  show:()=>S.stage>=2,                   desc:l=>`${(l+1)*6}% chance a felled tree regrows instantly (now ${l*6}%)` },
+  { id:'keenEye',  name:'Keen Eye',        icon:'👁', max:10, base:600,  mult:1.9,  show:()=>S.npcs.hunter,                desc:l=>`+10% animal appearance chance (now +${l*10}%)` },
+  { id:'kennel',   name:'Pet Kennel',      icon:'🐾', max:2,  base:6000, mult:12,   show:()=>S.pets.length>0,              desc:l=>`Active pet slots: ${1+l} → ${2+l}` },
+  { id:'vitality', name:'Hearty Stew',     icon:'❤', max:8,  base:500,  mult:2.2,  show:()=>S.flags.hurt,                 desc:l=>`+20 max health (now ${100+l*20})` },
 ];
 const UPG = Object.fromEntries(UPGRADES.map(u => [u.id, u]));
+
+// ---------------- LAND SHAPING (Fern the Forester) ----------------
+// Each level adds a patch on the map; trees that grow on a patch get its bonus.
+const LAND = [
+  { id:'rich',   name:'Rich Soil',         icon:'🟫', stage:2, max:5, base:2500,   mult:2.3, color:'#2f5a1f', label:'Rich Soil',
+    bonus:l=>1.5 + 0.15*(l-1), desc:l=>`Dark, fertile grass. Trees growing there drop ×${(1.5+0.15*(Math.max(1,l)-1)).toFixed(2)} logs.` },
+  { id:'meadow', name:'Wildflower Meadow', icon:'🌼', stage:2, max:5, base:3500,   mult:2.3, color:'#7ab84a', label:'Meadow',
+    bonus:l=>2 + 0.25*(l-1),   desc:l=>`Flower fields that attract wildlife. Trees there are ×${(2+0.25*(Math.max(1,l)-1)).toFixed(2)} as likely to have an animal.` },
+  { id:'sunny',  name:'Sunny Glade',       icon:'☀', stage:3, max:5, base:9000,   mult:2.3, color:'#d8c860', label:'Sunny Glade',
+    bonus:l=>2 + 0.25*(l-1),   desc:l=>`Warm golden light. Trees there are ×${(2+0.25*(Math.max(1,l)-1)).toFixed(2)} as likely to trigger a random event.` },
+  { id:'moss',   name:'Mossy Hollow',      icon:'🍃', stage:3, max:5, base:12000,  mult:2.3, color:'#3f7a4a', label:'Mossy Hollow',
+    bonus:l=>0.2 + 0.05*(l-1), desc:l=>`Soft, quiet moss. Animals from these trees are 3× more likely to be tameable, with +${Math.round((0.2+0.05*(Math.max(1,l)-1))*100)}% taming chance.` },
+  { id:'fairy',  name:'Fairy Ring',        icon:'🍄', stage:5, max:5, base:150000, mult:2.5, color:'#b08ad8', label:'Fairy Ring',
+    bonus:l=>3 + 0.5*(l-1),    desc:l=>`A ring of glowing mushrooms. Trees inside are ×${(3+0.5*(Math.max(1,l)-1)).toFixed(1)} as likely to drop rare tool parts.` },
+];
+const LANDD = Object.fromEntries(LAND.map(z => [z.id, z]));
+
+// ---------------- LURES (Rowan the Hunter) ----------------
+// Built around camp. Each level: +5% animal chance, and the lure's animals turn up far more often.
+const LURES = [
+  { id:'burrow', name:'Burrow Mound',     icon:'🕳', stage:1, max:5, base:800,    mult:2.6, group:['rabbit','squirrel','hedgehog','badger','beaver','raccoon'], x:1005, y:1150, desc:'Small critters: rabbits, squirrels, hedgehogs, badgers, beavers, raccoons' },
+  { id:'salt',   name:'Salt Lick',        icon:'🧂', stage:2, max:5, base:2000,   mult:2.6, group:['deer','moose','crystalstag'], x:1615, y:1120, desc:'Grazers: deer, moose, crystal stags' },
+  { id:'berry',  name:'Berry Bramble',    icon:'🫐', stage:2, max:5, base:2500,   mult:2.6, group:['fox','boar','bear','raccoon'], x:985, y:830, desc:'Foragers: foxes, boars, bears, raccoons' },
+  { id:'feeder', name:'Bird Feeder',      icon:'🪺', stage:3, max:5, base:6000,   mult:2.6, group:['owl','woodpecker','spiritowl'], x:1330, y:705, desc:'Birds: owls, woodpeckers, spirit owls' },
+  { id:'totem',  name:'Predator Totem',   icon:'🗿', stage:4, max:5, base:25000,  mult:2.6, group:['wolf','lynx','bear','badger'], x:1690, y:790, desc:'Hunters: wolves, lynx, bears, badgers' },
+  { id:'hearth', name:'Warm Hearthstone', icon:'🔥', stage:6, max:5, base:500000, mult:2.6, group:['salamander','frostfox'], x:955, y:990, desc:'Rare elementals: ember salamanders, frost foxes' },
+];
+const LURED = Object.fromEntries(LURES.map(z => [z.id, z]));
 const upgCost = (u, lvl) => Math.round(u.base * Math.pow(u.mult, lvl));
 
 const MECHANIC = { level:12, stage:4, cost:40000, logs:{cypress:25} };
@@ -650,6 +749,7 @@ function drawHuman(ctx, x, y, o, t) {
   if (o.hat === 'wide') { ellipse(ctx, 0, -51, 17, 4, o.hatColor); ctx.fillStyle = o.hatColor; rrect(ctx, -9, -62, 18, 11, 4); ctx.fill(); ctx.fillStyle = '#d33'; ctx.fillRect(-9, -54, 18, 2); if (o.feather) { ctx.strokeStyle = o.feather; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(6, -56); ctx.quadraticCurveTo(16, -70, 12, -76); ctx.stroke(); } }
   if (o.hat === 'ranger') { ellipse(ctx, 0, -51, 16, 4.5, o.hatColor); ctx.fillStyle = o.hatColor; ctx.beginPath(); ctx.moveTo(-9, -51); ctx.lineTo(-6, -63); ctx.lineTo(0, -60); ctx.lineTo(6, -63); ctx.lineTo(9, -51); ctx.fill(); }
   if (o.hat === 'fur') { ctx.fillStyle = o.hatColor; rrect(ctx, -12, -60, 24, 12, 5); ctx.fill(); ctx.fillStyle = shade(o.hatColor, 0.3); ctx.fillRect(-12, -51, 24, 3); }
+  if (o.hat === 'hood') { ctx.fillStyle = o.hatColor; ctx.beginPath(); ctx.arc(0, -46, 13, Math.PI * 0.95, Math.PI * 0.05); ctx.lineTo(13, -36); ctx.lineTo(9, -38); ctx.arc(0, -46, 9.5, 0.3, Math.PI - 0.3, true); ctx.lineTo(-13, -36); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(-4, -58); ctx.lineTo(0, -66); ctx.lineTo(4, -58); ctx.fill(); ellipse(ctx, 6, -57, 4, 2, '#8ac860'); }
   if (o.hat === 'bandana') { ctx.fillStyle = o.hatColor; ctx.beginPath(); ctx.arc(0, -48, 11.5, Math.PI, 0); ctx.fill(); ctx.fillRect(9, -50, 6, 3); }
   ctx.restore();
 }
@@ -658,6 +758,7 @@ const NPC_LOOKS = {
   smith:   { shirt:'#5a5a62', pants:'#3a3a3a', skin:'#c88a62', hair:'#c0502a', beard:null, hat:'bandana', hatColor:'#2a2a2a', apron:'#6b4426' },
   merchant:{ shirt:'#3d6fb0', shirt2:'#2a4f80', pants:'#5a4a3a', skin:'#e2b48c', hair:'#2a1c12', beard:'#2a1c12', hat:'wide', hatColor:'#7a3fa0', feather:'#ffd34d' },
   ranger:  { shirt:'#4a6b3a', pants:'#5a4a30', skin:'#a8704a', hair:'#e8e8e8', beard:'#e8e8e8', hat:'ranger', hatColor:'#7a5a2a' },
+  forester:{ shirt:'#6a9a3a', shirt2:'#4f7a2a', pants:'#6a4a2a', skin:'#e8b896', hair:'#c86a2a', beard:null, hat:'hood', hatColor:'#3f7a3a', apron:'#a8845a' },
   hunter:  { shirt:'#7a5434', shirt2:'#5a3a22', pants:'#3a3022', skin:'#8a5a3c', hair:'#1a1a1a', beard:'#1a1a1a', hat:'fur', hatColor:'#9a8060' },
 };
 
@@ -825,6 +926,15 @@ function drawBuilding(ctx, b, time) {
     ctx.fillStyle = '#f5ecd2'; ctx.fillRect(x + 6, y + 6, 18, 22); ctx.fillRect(x + 28, y + 4, 22, 16); ctx.fillStyle = '#ffd34d'; ctx.fillRect(x + 26, y + 22, 26, 16);
     ctx.fillStyle = '#c0392b'; circle(ctx, x + 15, y + 8, 2, '#c0392b'); circle(ctx, x + 39, y + 6, 2, '#c0392b');
     if (b.flash) { const a = 0.5 + Math.sin(time*5)*0.5; ctx.fillStyle = `rgba(255,220,80,${a})`; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('!', x + w/2, y - 8); }
+  } else if (b.kind === 'garden') {
+    // greenhouse
+    ctx.fillStyle = 'rgba(200,235,245,0.55)'; ctx.beginPath(); ctx.moveTo(x + 10, y + 52); ctx.lineTo(x + 10, y + 22); ctx.quadraticCurveTo(x + 40, y - 6, x + 70, y + 22); ctx.lineTo(x + 70, y + 52); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#e8e8e0'; ctx.lineWidth = 2.5; ctx.stroke(); ctx.beginPath(); ctx.moveTo(x + 40, y + 8); ctx.lineTo(x + 40, y + 52); ctx.moveTo(x + 10, y + 34); ctx.lineTo(x + 70, y + 34); ctx.stroke();
+    for (let i = 0; i < 4; i++) ellipse(ctx, x + 18 + i * 15, y + 46, 6, 5, ['#5aa040', '#e86a8a', '#5aa040', '#f0c040'][i]);
+    // planters
+    for (let i = 0; i < 2; i++) { const px = x + i * 52, py = y + h - 30; ctx.fillStyle = '#8a5a32'; ctx.fillRect(px, py, 46, 22); ctx.fillStyle = '#5a3a22'; ctx.fillRect(px + 3, py + 3, 40, 6);
+      for (let j = 0; j < 4; j++) { ctx.strokeStyle = '#4a8a2a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px + 7 + j * 10, py + 5); ctx.lineTo(px + 7 + j * 10, py - 6); ctx.stroke(); circle(ctx, px + 7 + j * 10, py - 8, 3.5, ['#ff7a9a', '#ffd34d', '#9ab8ff', '#ff9a4a'][(i + j) % 4]); } }
+    ctx.fillStyle = '#c9a26b'; ctx.fillRect(x + w - 30, y + 30, 6, 32); ctx.fillRect(x + w - 44, y + 22, 36, 14); ctx.fillStyle = '#3a5a1a'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('FERN', x + w - 26, y + 32);
   } else if (b.kind === 'chest') {
     ctx.fillStyle = '#7a4a22'; rrect(ctx, x, y + 10, w, h - 10, 4); ctx.fill(); ctx.fillStyle = '#9a6a3a'; rrect(ctx, x, y, w, 16, 6); ctx.fill(); ctx.fillStyle = '#d0b060'; ctx.fillRect(x + w/2 - 4, y + 10, 8, 10);
   }
@@ -921,8 +1031,56 @@ function drawPortrait(ctx, who, W, H, mood) {
     ctx.strokeStyle = L.feather; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(cx + R*0.5, cy - R*1.0); ctx.quadraticCurveTo(cx + R*1.3, cy - R*1.6, cx + R*1.1, cy - R*2.0); ctx.stroke(); }
   if (L.hat === 'ranger') { ellipse(ctx, cx, cy - R*0.7, R*1.5, R*0.28, L.hatColor); ctx.fillStyle = L.hatColor; ctx.beginPath(); ctx.moveTo(cx - R*0.8, cy - R*0.75); ctx.lineTo(cx - R*0.5, cy - R*1.6); ctx.lineTo(cx, cy - R*1.4); ctx.lineTo(cx + R*0.5, cy - R*1.6); ctx.lineTo(cx + R*0.8, cy - R*0.75); ctx.fill(); ctx.fillStyle = '#4a3a1a'; ctx.fillRect(cx - R*0.8, cy - R*0.95, R*1.6, R*0.15); }
   if (L.hat === 'fur') { ctx.fillStyle = L.hatColor; rrect(ctx, cx - R*1.05, cy - R*1.45, R*2.1, R*0.95, 16); ctx.fill(); ctx.fillStyle = shade(L.hatColor, 0.3); rrect(ctx, cx - R*1.1, cy - R*0.7, R*2.2, R*0.25, 8); ctx.fill(); }
+  if (L.hat === 'hood') { ctx.fillStyle = L.hatColor; ctx.beginPath(); ctx.ellipse(cx, cy - R * 0.25, R * 1.28, R * 1.2, 0, Math.PI * 1.02, Math.PI * -0.02); ctx.lineTo(cx + R * 1.28, cy + R * 0.9); ctx.lineTo(cx + R * 0.95, cy + R * 0.9); ctx.ellipse(cx, cy - R * 0.1, R * 0.95, R * 0.95, 0, -0.05, Math.PI + 0.05, true); ctx.lineTo(cx - R * 1.28, cy + R * 0.9); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = shade(L.hatColor, 0.25); ctx.beginPath(); ctx.ellipse(cx, cy - R * 1.05, R * 0.5, R * 0.18, 0, Math.PI, 0); ctx.fill(); ellipse(ctx, cx + R * 0.5, cy - R * 1.2, R * 0.28, R * 0.13, '#8ac860'); ellipse(ctx, cx + R * 0.75, cy - R * 1.1, R * 0.2, R * 0.1, '#ff9ac0'); }
   if (L.hat === 'beanie') { ctx.fillStyle = L.hatColor; ctx.beginPath(); ctx.ellipse(cx, cy - R*0.5, R*1.05, R*0.85, 0, Math.PI, 0); ctx.fill(); ctx.fillRect(cx - R*1.07, cy - R*0.6, R*2.14, R*0.25); circle(ctx, cx, cy - R*1.4, R*0.2, shade(L.hatColor, 0.3)); }
 }
+
+// ---------- LAND ZONES ----------
+function drawZone(c, z, t, anim) {
+  const { x, y, r } = z, ry = r * 0.8;
+  if (anim) {
+    if (cam && (x + r < cam.x || x - r > cam.x + VIEW.w / VIEW.zoom + 20 || y + ry < cam.y || y - ry > cam.y + VIEW.h / VIEW.zoom + 20)) return;
+    if (z.type === 'sunny') { c.save(); c.globalAlpha = 0.12 + Math.sin(t * 1.5 + x) * 0.05; for (let i = 0; i < 4; i++) { c.fillStyle = '#fff6b0'; c.beginPath(); const ox = x - r * 0.6 + i * r * 0.4 + Math.sin(t * 0.7 + i) * 10; c.moveTo(ox - 12, y - ry - 60); c.lineTo(ox + 12, y - ry - 60); c.lineTo(ox + 30, y + ry * 0.6); c.lineTo(ox, y + ry * 0.6); c.fill(); } c.restore(); }
+    if (z.type === 'fairy') for (let i = 0; i < 6; i++) { const a = t * 0.6 + i * 1.05; circle(c, x + Math.cos(a) * r * 0.55, y + Math.sin(a) * ry * 0.55 - 14 - Math.sin(t * 2 + i) * 6, 2, `rgba(230,200,255,${0.5 + Math.sin(t * 3 + i) * 0.4})`); }
+    if (z.type === 'meadow') for (let i = 0; i < 2; i++) { const a = t * (0.8 + i * 0.3) + i * 3; const bx = x + Math.cos(a) * r * 0.5, by = y + Math.sin(a * 1.7) * ry * 0.4 - 20; const f = Math.abs(Math.sin(t * 14 + i)) * 4 + 1; ellipse(c, bx - 3, by, f, 3, i ? '#ffd34d' : '#ffffff'); ellipse(c, bx + 3, by, f, 3, i ? '#ffd34d' : '#ffffff'); }
+    if (z.type === 'moss') for (let i = 0; i < 3; i++) { const a = t * 0.4 + i * 2.1; circle(c, x + Math.cos(a) * r * 0.6, y + Math.sin(a * 1.3) * ry * 0.5 - 10, 1.8, `rgba(200,255,150,${0.4 + Math.sin(t * 4 + i) * 0.4})`); }
+    return;
+  }
+  const rr = rng(hashStr(z.type + Math.round(x) + ',' + Math.round(y)));
+  const blob = (col, alpha, n, size) => { c.globalAlpha = alpha; for (let i = 0; i < n; i++) { const a = rr() * Math.PI * 2, d = Math.sqrt(rr()) * 0.85; circle(c, x + Math.cos(a) * r * d, y + Math.sin(a) * ry * d, size * (0.6 + rr() * 0.6), col); } c.globalAlpha = 1; };
+  if (z.type === 'rich') {
+    blob('#24461a', 0.55, 34, 34); blob('#2f5a1f', 0.7, 26, 26); blob('#3a2a1a', 0.35, 30, 6);
+    for (let i = 0; i < 26; i++) { const a = rr() * Math.PI * 2, d = Math.sqrt(rr()) * 0.8, px = x + Math.cos(a) * r * d, py = y + Math.sin(a) * ry * d; c.strokeStyle = '#4a8a2a'; c.lineWidth = 2; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 2, py - 7); c.moveTo(px, py); c.lineTo(px + 3, py - 6); c.stroke(); }
+  } else if (z.type === 'meadow') {
+    blob('#8ac85a', 0.45, 30, 30);
+    for (let i = 0; i < 70; i++) { const a = rr() * Math.PI * 2, d = Math.sqrt(rr()) * 0.88, px = x + Math.cos(a) * r * d, py = y + Math.sin(a) * ry * d; const col = ['#ffffff', '#ffd34d', '#ff7a9a', '#c08aff', '#ff9a4a'][Math.floor(rr() * 5)]; for (let j = 0; j < 5; j++) circle(c, px + Math.cos(j * 1.26) * 2.6, py + Math.sin(j * 1.26) * 2.6, 1.9, col); circle(c, px, py, 1.4, '#ffb020'); }
+  } else if (z.type === 'sunny') {
+    const g = c.createRadialGradient(x, y, 5, x, y, r); g.addColorStop(0, 'rgba(255,235,140,0.55)'); g.addColorStop(1, 'rgba(255,235,140,0)'); c.fillStyle = g; c.beginPath(); c.ellipse(x, y, r, ry, 0, 0, Math.PI * 2); c.fill();
+    blob('#c8c860', 0.25, 20, 24);
+    for (let i = 0; i < 30; i++) { const a = rr() * Math.PI * 2, d = Math.sqrt(rr()) * 0.8; circle(c, x + Math.cos(a) * r * d, y + Math.sin(a) * ry * d, 2.2, '#ffe060'); }
+  } else if (z.type === 'moss') {
+    blob('#2f6a48', 0.5, 30, 30); blob('#4a8a5a', 0.55, 24, 18);
+    for (let i = 0; i < 7; i++) { const a = rr() * Math.PI * 2, d = Math.sqrt(rr()) * 0.75, px = x + Math.cos(a) * r * d, py = y + Math.sin(a) * ry * d; ellipse(c, px, py, 10, 7, '#7a7a74'); ellipse(c, px - 1, py - 3, 9, 4, '#5a9a4a'); }
+  } else if (z.type === 'fairy') {
+    blob('#3a4a3a', 0.35, 20, 30);
+    for (let i = 0; i < 22; i++) { const a = i / 22 * Math.PI * 2, px = x + Math.cos(a) * r * 0.72, py = y + Math.sin(a) * ry * 0.72; c.fillStyle = '#efe6d0'; c.fillRect(px - 1.5, py - 6, 3, 6); ellipse(c, px, py - 7, 6, 3.6, i % 3 ? '#b08ad8' : '#e86ad8'); circle(c, px - 2, py - 8, 1, '#fff'); }
+  }
+}
+
+// ---------- LURES ----------
+function drawLure(c, id, x, y, t, lvl) {
+  ellipse(c, x, y + 2, 20, 6, 'rgba(0,0,0,0.22)');
+  if (id === 'burrow') { ellipse(c, x, y - 4, 22, 11, '#7a5a3a'); ellipse(c, x - 2, y - 7, 15, 7, '#8a6a44'); ellipse(c, x + 2, y - 4, 7, 4.5, '#2a1a10'); for (let i = 0; i < 4; i++) circle(c, x - 16 + i * 10, y - 12 + (i % 2) * 3, 2, '#5a9a3a'); }
+  if (id === 'salt') { c.fillStyle = '#6b4426'; c.fillRect(x - 3, y - 24, 6, 24); c.fillStyle = '#f4ece8'; rrect(c, x - 12, y - 38, 24, 16, 3); c.fill(); c.fillStyle = '#f2c8c8'; c.fillRect(x - 12, y - 26, 24, 4); }
+  if (id === 'berry') { for (const [dx, dy, rr] of [[-10, -8, 12], [8, -10, 13], [0, -18, 12]]) circle(c, x + dx, y + dy, rr, '#2f6a2a'); for (let i = 0; i < 9; i++) circle(c, x - 14 + (i * 37 % 28), y - 22 + (i * 23 % 18), 2.6, i % 3 ? '#4a5ad0' : '#c03a5a'); }
+  if (id === 'feeder') { c.fillStyle = '#6b4426'; c.fillRect(x - 2.5, y - 40, 5, 40); c.fillStyle = '#a8743e'; c.fillRect(x - 14, y - 44, 28, 6); c.fillStyle = '#7a3a26'; c.beginPath(); c.moveTo(x - 16, y - 50); c.lineTo(x, y - 62); c.lineTo(x + 16, y - 50); c.fill(); c.fillStyle = '#e8c070'; c.fillRect(x - 10, y - 48, 20, 4);
+    const hop = Math.abs(Math.sin(t * 6)) * 3; ellipse(c, x + 8, y - 50 - hop, 4, 3, '#c03a2a'); circle(c, x + 11, y - 52 - hop, 2, '#c03a2a'); }
+  if (id === 'totem') { c.fillStyle = '#6a5a4a'; rrect(c, x - 10, y - 52, 20, 52, 4); c.fill(); c.fillStyle = '#4a3a2a'; for (let i = 0; i < 3; i++) c.fillRect(x - 10, y - 40 + i * 14, 20, 2); circle(c, x - 4, y - 44, 2.2, '#ff5a3a'); circle(c, x + 4, y - 44, 2.2, '#ff5a3a'); c.fillStyle = '#e8dcc0'; c.beginPath(); c.moveTo(x - 10, y - 50); c.lineTo(x - 18, y - 62); c.lineTo(x - 6, y - 52); c.moveTo(x + 10, y - 50); c.lineTo(x + 18, y - 62); c.lineTo(x + 6, y - 52); c.fill(); }
+  if (id === 'hearth') { for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; ellipse(c, x + Math.cos(a) * 14, y - 4 + Math.sin(a) * 7, 6, 4.5, '#6a6a64'); } const gl = 0.6 + Math.sin(t * 5) * 0.25; circle(c, x, y - 5, 9, `rgba(255,${120 + Math.sin(t * 7) * 40 | 0},40,${gl})`); circle(c, x, y - 5, 4, '#fff0a0'); }
+  c.font = '800 10px Nunito, sans-serif'; c.textAlign = 'center'; c.lineWidth = 3; c.strokeStyle = 'rgba(0,0,0,0.6)'; const lab = LURED[id].name + ' ' + ['', 'I', 'II', 'III', 'IV', 'V'][lvl]; c.strokeText(lab, x, y + 14); c.fillStyle = '#ffe8b0'; c.fillText(lab, x, y + 14);
+}
+function portraitIcon(id) { return iconURL('portrait_' + id, 64, 60, (x, w, h) => drawPortrait(x, id, w, h, 'happy')); }
 
 // ================= TREASURE LOGS — CORE GAME =================
 const canvas = document.getElementById('game');
@@ -935,6 +1093,7 @@ let VIEW = { w: 0, h: 0, zoom: 1, dpr: 1 };
 const cam = { x: 0, y: 0 };
 const keys = {};
 const mouse = { x: 0, y: 0, wx: 0, wy: 0, down: false };
+const TOUCH = { on: false, joy: false, vx: 0, vy: 0, chop: false };
 
 const CAMP = { x: 1300, y: 950, rx: 330, ry: 250 };
 const PONDS = [ { x: 470, y: 1460, rx: 170, ry: 95 }, { x: 2140, y: 420, rx: 130, ry: 75 }, { x: 2050, y: 1520, rx: 95, ry: 60 } ];
@@ -944,13 +1103,26 @@ const BUILDINGS = [
   { id:'ranger',   kind:'ranger',   x: 1070, y: 1000, w: 150, h: 115 },
   { id:'hunter',   kind:'hunter',   x: 1420, y: 1010, w: 130, h: 105 },
   { id:'board',    kind:'board',    x: 1272, y: 1080, w: 60,  h: 70 },
+  { id:'forester', kind:'garden',   x: 1585, y: 860, w: 105, h: 92 },
 ];
 const NPCS = [
   { id:'smith',    name:'Hilda',      title:'Blacksmith', x: 1215, y: 905 },
   { id:'merchant', name:'Pip',        title:'Merchant',   x: 1465, y: 900 },
   { id:'ranger',   name:'Warden Elm', title:'Ranger',     x: 1145, y: 1145 },
   { id:'hunter',   name:'Rowan',      title:'Hunter',     x: 1395, y: 1140 },
+  { id:'forester', name:'Fern',       title:'Forester',   x: 1612, y: 985 },
 ];
+const NPC_ARRIVALS = {
+  ranger:   'Warden Elm opened the Ranger Hut — buy permits to grow new kinds of trees!',
+  hunter:   'Rowan the Hunter has made camp — animals will now bolt out of the trees you fell!',
+  forester: 'Fern the Forester planted a garden — shape the land with Rich Soil and more!',
+};
+const npcOn = (id) => !S || !S.npcs || S.npcs[id] !== false;
+const visBuildings = () => BUILDINGS.filter(b => b.id === 'board' || npcOn(b.id));
+const visNPCs = () => NPCS.filter(n => npcOn(n.id));
+function getBounds(stage) { const f = BOUND_F[(stage || S.stage) - 1] || 1; const w = WORLD_W * f, h = WORLD_H * f; return { x0: CAMP.x - w / 2, y0: CAMP.y - h / 2, x1: CAMP.x + w / 2, y1: CAMP.y + h / 2 }; }
+const landLvl = (id) => (S.land && S.land[id]) || 0;
+const lureLvl = (id) => (S.lures && S.lures[id]) || 0;
 
 // ---------------- SAVE STATE ----------------
 function newSaveData(slot) {
@@ -962,6 +1134,8 @@ function newSaveData(slot) {
     best: {}, pets: [], activePets: [], acorns: 0, treats: 0, mechanic: false,
     stats: { coinsEarned: 0, events: 0, chests: 0, partsFound: 0, golden: 0, logsCut: 0, tamed: 0 },
     pos: { x: CAMP.x, y: CAMP.y + 60 }, seenNotes: false,
+    npcs: { smith: true, merchant: true, ranger: false, hunter: false, forester: false }, met: {},
+    land: {}, lures: {}, flags: {}, notesSeen: GAME_VERSION,
   };
 }
 function lvlOf(id) { return S.upg[id] || 0; }
@@ -995,7 +1169,7 @@ function calcStats() {
     dmg: 1 + ts.dmg + (S.level - 1) * 0.02, speed: 1 + ts.speed, crit: ts.crit, critDmg: 2 + ts.critDmg,
     yield: 1 + ts.yield, value: 1 + ts.value + lvlOf('haggle') * 0.05, xp: 1 + ts.xp, event: 1 + ts.event + lvlOf('luck') * 0.08,
     acorn: 1 + ts.acorn + lvlOf('acorns') * 0.15, huntDmg: 1 + ts.huntDmg + (S.level - 1) * 0.02, move: 1 + ts.move + lvlOf('boots') * 0.05,
-    petDmg: 1 + ts.petDmg, animal: 1 + lvlOf('keenEye') * 0.1, respawn: lvlOf('respawn') * 0.5, armor: 0, luck: 1, maxHp: 100 + lvlOf('vitality') * 20,
+    petDmg: 1 + ts.petDmg, animal: 1 + lvlOf('keenEye') * 0.1 + LURES.reduce((a, L) => a + lureLvl(L.id) * 0.05, 0), respawn: lvlOf('respawn') * 0.5, armor: 0, luck: 1, maxHp: 100 + lvlOf('vitality') * 20,
   };
   for (const a of ANIMALS) {
     const l = abilityLevel(a.id); if (!l) continue; const v = a.per * l;
@@ -1020,10 +1194,11 @@ function buildingCol(b) { return { x: b.x + 4, y: b.y + b.h * 0.5, w: b.w - 8, h
 function initWorld() {
   W = {
     time: 0, trees: [], pending: [], stumps: [], animals: [], pets: [], acorns: [], chests: [], parts: [], floaters: [], ambient: [],
-    buffs: {}, acornTimer: 12, nextGolden: false, saveTimer: 30, ground: null, groundStage: 0, shake: 0,
+    buffs: {}, acornTimer: 12, nextGolden: false, saveTimer: 30, ground: null, groundStage: 0, shake: 0, zones: [], born: {}, unlockT: 1, B: getBounds(),
     player: { x: S.pos.x, y: S.pos.y, facing: 1, walk: 0, moving: false, swingT: 0, cd: 0, hp: 100, hurtT: 0, lastHurt: 99, target: null, tooHardT: 0 },
   };
   calcStats(); W.player.hp = ST.maxHp;
+  const B = W.B; if (W.player.x < B.x0 + 80 || W.player.x > B.x1 - 80 || W.player.y < B.y0 + 100 || W.player.y > B.y1 - 70) { W.player.x = CAMP.x; W.player.y = CAMP.y + 60; }
   buildGround();
   // starting trees
   const n = ST.maxTrees;
@@ -1040,21 +1215,32 @@ function pickVariant() {
 }
 function makeTree(id, x, y, golden) {
   const t = TREE[id]; const hp = t.hp * (golden ? 2 : 1);
-  return { id, x, y, hp, maxHp: hp, golden: !!golden, shake: 0, flash: 0, warned: false, r: 14 * (TREE_SIZE[t.shape] || 1), born: W ? W.time : 0, petHit: 0 };
+  const z = W ? zoneAt(x, y) : null;
+  return { id, x, y, hp, maxHp: hp, golden: !!golden, shake: 0, flash: 0, warned: false, r: 14 * (TREE_SIZE[t.shape] || 1), born: W ? W.time : 0, petHit: 0, zone: z ? z.type : null };
 }
-function randomTreeSpot() {
-  for (let tries = 0; tries < 300; tries++) {
-    const x = 140 + Math.random() * (WORLD_W - 280), y = 160 + Math.random() * (WORLD_H - 300);
-    if (inCamp(x, y, 60) || inPond(x, y, 40)) continue;
-    if (BUILDINGS.some(b => x > b.x - 60 && x < b.x + b.w + 60 && y > b.y - 40 && y < b.y + b.h + 60)) continue;
-    const near = [...W.trees, ...W.pending].some(o => (o.x - x) ** 2 + (o.y - y) ** 2 < 110 * 110);
-    if (near) continue;
-    if (W.player && (W.player.x - x) ** 2 + (W.player.y - y) ** 2 < 90 * 90) continue;
-    return { x, y };
+function zoneAt(x, y) { for (const z of W.zones) if (Math.hypot(x - z.x, (y - z.y) * 1.25) < z.r * 0.92) return z; return null; }
+function zoneSpawnChance() { return Math.min(0.55, LAND.reduce((a, z) => a + (landLvl(z.id) ? 0.08 + 0.03 * landLvl(z.id) : 0), 0)); }
+function spotOK(x, y) {
+  const B = W.B;
+  if (x < B.x0 + 130 || x > B.x1 - 130 || y < B.y0 + 150 || y > B.y1 - 120) return false;
+  if (inCamp(x, y, 60) || inPond(x, y, 40)) return false;
+  if (BUILDINGS.some(b => x > b.x - 60 && x < b.x + b.w + 60 && y > b.y - 40 && y < b.y + b.h + 60)) return false;
+  if ([...W.trees, ...W.pending].some(o => (o.x - x) ** 2 + (o.y - y) ** 2 < 110 * 110)) return false;
+  if (W.player && (W.player.x - x) ** 2 + (W.player.y - y) ** 2 < 90 * 90) return false;
+  return true;
+}
+function randomTreeSpot(noZone) {
+  if (!noZone && W.zones.length && Math.random() < zoneSpawnChance()) {
+    const z = W.zones[Math.floor(Math.random() * W.zones.length)];
+    for (let i = 0; i < 40; i++) { const a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * z.r * 0.7; const x = z.x + Math.cos(a) * d, y = z.y + Math.sin(a) * d * 0.8; if (spotOK(x, y) || (i > 30 && !inPond(x, y, 30))) return { x, y }; }
   }
-  return { x: 200 + Math.random() * (WORLD_W - 400), y: 200 + Math.random() * (WORLD_H - 400) };
+  const B = W.B;
+  for (let tries = 0; tries < 300; tries++) {
+    const x = B.x0 + 130 + Math.random() * (B.x1 - B.x0 - 260), y = B.y0 + 150 + Math.random() * (B.y1 - B.y0 - 270);
+    if (spotOK(x, y)) return { x, y };
+  }
+  return { x: B.x0 + 200 + Math.random() * (B.x1 - B.x0 - 400), y: B.y0 + 200 + Math.random() * (B.y1 - B.y0 - 400) };
 }
-
 // ---------- ground baking ----------
 function buildGround() {
   const stg = STAGES[S.stage - 1];
@@ -1100,12 +1286,35 @@ function buildGround() {
     } else if (k < 0.33) { ellipse(g, x, y, 9 + r() * 6, 6 + r() * 3, '#8a8a84'); ellipse(g, x - 2, y - 2, 5, 3, '#a8a8a0'); }
     else if (k < 0.42) { const bc = stg.dark; circle(g, x, y, 12, bc); circle(g, x + 10, y + 2, 10, bc); circle(g, x - 9, y + 3, 9, bc); circle(g, x + 2, y - 4, 7, shade(bc, 0.2)); if (S.stage <= 3 && r() < 0.4) for (let j = 0; j < 4; j++) circle(g, x - 6 + r() * 14, y - 4 + r() * 8, 2, '#d0283a'); }
   }
-  // forest edge
+  // land-shaping zones
+  W.B = getBounds(); buildZones();
+  for (const z of W.zones) drawZone(g, z, 0);
+  // dense forest outside the playable area + forest edge
+  const B = W.B;
   const edgeTree = (x, y, s) => { circle(g, x, y, 34 * s, shade(stg.dark, -0.25)); circle(g, x - 8 * s, y - 10 * s, 26 * s, stg.dark); circle(g, x - 12 * s, y - 16 * s, 12 * s, shade(stg.dark, 0.15)); };
-  for (let x = -20; x < WORLD_W + 40; x += 38) { edgeTree(x, 30 + r() * 30, 1 + r() * 0.4); edgeTree(x + 18, WORLD_H - 20 - r() * 30, 1 + r() * 0.4); }
-  for (let y = -20; y < WORLD_H + 40; y += 38) { edgeTree(20 + r() * 30, y, 1 + r() * 0.4); edgeTree(WORLD_W - 20 - r() * 30, y + 18, 1 + r() * 0.4); }
+  g.save(); g.beginPath(); g.rect(0, 0, WORLD_W, WORLD_H); g.rect(B.x0 + 30, B.y0 + 40, B.x1 - B.x0 - 60, B.y1 - B.y0 - 70); g.clip('evenodd');
+  g.fillStyle = shade(stg.dark, -0.45); g.fillRect(0, 0, WORLD_W, WORLD_H);
+  for (let i = 0; i < 2200; i++) { const x = r() * WORLD_W, y = r() * WORLD_H; edgeTree(x, y, 0.8 + r() * 0.6); }
+  g.restore();
+  for (let x = B.x0 - 20; x < B.x1 + 40; x += 38) { edgeTree(x, B.y0 + 30 + r() * 30, 1 + r() * 0.4); edgeTree(x + 18, B.y1 - 20 - r() * 30, 1 + r() * 0.4); }
+  for (let y = B.y0 - 20; y < B.y1 + 40; y += 38) { edgeTree(B.x0 + 20 + r() * 30, y, 1 + r() * 0.4); edgeTree(B.x1 - 20 - r() * 30, y + 18, 1 + r() * 0.4); }
   W.ground = c; W.groundStage = S.stage;
-  const m = mkCanvas(340, Math.round(340 * WORLD_H / WORLD_W)); m.getContext('2d').drawImage(c, 0, 0, m.width, m.height); W.mini = m;
+  const bw = B.x1 - B.x0, bh = B.y1 - B.y0; const m = mkCanvas(340, Math.round(340 * bh / bw)); m.getContext('2d').drawImage(c, B.x0, B.y0, bw, bh, 0, 0, m.width, m.height); W.mini = m;
+}
+function buildZones() {
+  W.zones = [];
+  const B = W.B;
+  for (const z of LAND) {
+    const l = landLvl(z.id); if (!l) continue;
+    const r = rng(hashStr('zone' + z.id)); let got = 0;
+    for (let i = 0; i < 400 && got < l + 1; i++) {
+      const rad = 95 + r() * 40, x = 150 + r() * (WORLD_W - 300), y = 170 + r() * (WORLD_H - 320);
+      if (x < B.x0 + rad + 60 || x > B.x1 - rad - 60 || y < B.y0 + rad + 70 || y > B.y1 - rad - 50) continue;
+      if (inCamp(x, y, rad + 20) || inPond(x, y, rad)) continue;
+      if (W.zones.some(o => Math.hypot(o.x - x, o.y - y) < o.r + rad + 30)) continue;
+      W.zones.push({ type: z.id, x, y, r: rad }); got++;
+    }
+  }
 }
 
 // ---------------- HELPERS ----------------
@@ -1176,10 +1385,13 @@ function breakTree(t) {
   const idx = W.trees.indexOf(t); if (idx < 0) return;
   W.trees.splice(idx, 1);
   const td = TREE[t.id];
-  let n = randi(td.logs[0], td.logs[1]) * ST.yield; let logs = Math.floor(n) + (Math.random() < n % 1 ? 1 : 0);
+  let n = randi(td.logs[0], td.logs[1]) * ST.yield;
+  if (t.zone === 'rich') n *= LANDD.rich.bonus(landLvl('rich'));
+  let logs = Math.floor(n) + (Math.random() < n % 1 ? 1 : 0);
   if (t.golden) { logs *= 8; S.stats.golden++; }
   S.logs[t.id] = (S.logs[t.id] || 0) + logs; S.stats.logsCut += logs;
   addFloater(t.x, t.y - 100, `+${logs} ${td.name} Log${logs > 1 ? 's' : ''}`, t.golden ? '#ffd34d' : '#f5e6c0', 17, { icon: t.id, life: 1.6, max: 1.6 });
+  if (t.zone === 'rich') addFloater(t.x, t.y - 124, 'Rich Soil bonus!', '#9fe870', 13, { life: 1.6, max: 1.6 });
   burst(t.x, t.y - 40, td.leaves, 16, { type: 'leaf', g: 80, min: 40, max: 160, z: 70 });
   burst(t.x, t.y - 10, [td.log, td.trunk], 10, { max: 180 });
   W.shake = 0.15; SFX.fall();
@@ -1189,7 +1401,9 @@ function breakTree(t) {
   // schedule respawn somewhere else on the map
   const pos = randomTreeSpot();
   const golden = W.nextGolden; W.nextGolden = false;
-  W.pending.push({ x: pos.x, y: pos.y, t: ST.respawnTime, total: ST.respawnTime, id: pickVariant(), golden });
+  const instant = Math.random() < lvlOf('nursery') * 0.06;
+  W.pending.push({ x: pos.x, y: pos.y, t: instant ? 0.6 : ST.respawnTime, total: instant ? 0.6 : ST.respawnTime, id: pickVariant(), golden });
+  if (instant) addFloater(pos.x, pos.y - 70, '🪴 Instant regrowth!', '#9fe870', 13, { life: 1.6, max: 1.6 });
   // quest
   if (S.quest === 1) advanceQuest(2);
   checkStage();
@@ -1200,7 +1414,7 @@ function rollTreeExtras(t, td) {
   // special part drops
   for (const slot in PARTS) for (const p of PARTS[slot]) {
     if (!p.special || p.src !== t.id) continue;
-    if (Math.random() < p.chance * ST.luck * (t.golden ? 3 : 1)) {
+    if (Math.random() < p.chance * ST.luck * (t.golden ? 3 : 1) * (t.zone === 'fairy' ? LANDD.fairy.bonus(landLvl('fairy')) : 1)) {
       if (slot === 'bar' || slot === 'engine' || slot === 'chain') { if (!S.mechanic) continue; }
       if (S.parts[p.id]) { const c = td.value * 60; addCoins(c); UI.banner('RARE DROP!', `${p.name} (duplicate) → sold for ${fmt(c)} coins`, '#ff9aff'); }
       else { S.parts[p.id] = true; S.stats.partsFound++; UI.banner('RARE DROP!', `${p.name} — a new ${SLOT_NAMES[slot]} for your collection!`, '#ff9aff', partIcon(p.id)); }
@@ -1208,15 +1422,17 @@ function rollTreeExtras(t, td) {
     }
   }
   // animals
-  const aChance = Math.min(0.6, 0.12 * ST.animal);
-  if (Math.random() < aChance) spawnAnimal(td.animals[randi(0, td.animals.length - 1)], t.x, t.y, td.stage);
-  if (Math.random() < 0.004 * ST.animal) spawnAnimal('goldenboar', t.x, t.y, S.stage);
+  if (S.npcs.hunter) {
+    const aChance = Math.min(0.7, 0.12 * ST.animal * (t.zone === 'meadow' ? LANDD.meadow.bonus(landLvl('meadow')) : 1));
+    if (Math.random() < aChance) { const id = pickAnimal(td, t); spawnAnimal(id, t.x, t.y, Math.max(td.stage, ANIMAL[id].stage), t.zone === 'moss'); }
+    if (Math.random() < 0.004 * ST.animal) spawnAnimal('goldenboar', t.x, t.y, S.stage);
+  }
   // events
-  const eChance = Math.min(0.5, 0.06 * ST.event);
+  const eChance = Math.min(0.6, 0.06 * ST.event * (t.zone === 'sunny' ? LANDD.sunny.bonus(landLvl('sunny')) : 1));
   if (Math.random() < eChance) triggerEvent(weighted(EVENTS), t, td);
 }
 function triggerEvent(ev, t, td) {
-  S.stats.events++;
+  S.stats.events++; S.flags.event = true;
   switch (ev.id) {
     case 'chest': W.chests.push({ x: t.x + rand(-30, 30), y: t.y + rand(10, 30), open: false, life: 40, tree: t.id, value: td.value }); UI.banner('TREASURE CHEST!', 'A chest tumbled out of the log! Walk over it to open.', ev.color); break;
     case 'golden': { const n = randi(4, 7); S.logs[t.id] = (S.logs[t.id] || 0) + n; UI.banner('GOLDEN LOGS!', `+${n} bonus ${td.name} Logs`, ev.color); break; }
@@ -1224,7 +1440,7 @@ function triggerEvent(ev, t, td) {
     case 'frenzy': W.buffs.frenzy = 20; UI.banner('LUMBER FRENZY!', '+50% swing speed for 20 seconds!', ev.color); break;
     case 'shower': for (let i = 0; i < 3; i++) W.acorns.push({ x: t.x + rand(-80, 80), y: t.y + rand(-40, 60), life: 90 }); UI.banner('ACORN SHOWER!', '3 Growth Acorns scattered nearby', ev.color); break;
     case 'gtree': W.nextGolden = true; if (W.pending.length) { W.pending[W.pending.length - 1].golden = true; W.nextGolden = false; } UI.banner('GOLDEN TREE!', 'A golden tree is sprouting somewhere — 8x logs!', ev.color); break;
-    case 'den': for (let i = 0; i < 3; i++) spawnAnimal(td.animals[randi(0, td.animals.length - 1)], t.x + rand(-30, 30), t.y + rand(-20, 20), td.stage); UI.banner('ANIMAL DEN!', 'A whole family of animals burst out!', ev.color); break;
+    case 'den': if (!S.npcs.hunter) { S.logs[t.id] = (S.logs[t.id] || 0) + 3; UI.banner('BONUS LOGS!', `+3 ${td.name} Logs`, ev.color); break; } for (let i = 0; i < 3; i++) { const id = pickAnimal(td, t); spawnAnimal(id, t.x + rand(-30, 30), t.y + rand(-20, 20), Math.max(td.stage, ANIMAL[id].stage)); } UI.banner('ANIMAL DEN!', 'A whole family of animals burst out!', ev.color); break;
   }
   SFX.event();
 }
@@ -1236,17 +1452,27 @@ function checkStage() {
     const newAnimals = ANIMALS.filter(a => a.stage === S.stage && !a.rare).map(a => a.name).join(', ');
     UI.stageBanner(stg, newTrees, newAnimals);
     S.acorns = Math.min(10, S.acorns + 3);
-    buildGround(); calcStats();
+    const oldB = W.B; buildGround(); calcStats();
+    if (W.B.x1 - W.B.x0 > oldB.x1 - oldB.x0 + 1) setTimeout(() => UI.banner('THE FOREST GREW!', 'New land has opened up around the camp — explore it!', '#9fe870'), 600);
     if (S.stage === MECHANIC.stage) UI.feed('🔧 Hilda the Blacksmith wants to talk about a "mechanical" idea...');
   }
 }
 
 // ---------------- ANIMALS ----------------
-function spawnAnimal(id, x, y, stage) {
+function pickAnimal(td, t) {
+  const pool = td.animals.map(id => ({ id, w: 1 }));
+  for (const L of LURES) {
+    const l = lureLvl(L.id); if (!l) continue;
+    for (const id of L.group) { if (ANIMAL[id].stage > S.stage) continue; const e = pool.find(p => p.id === id); if (e) e.w += 0.6 * l; else pool.push({ id, w: 0.12 * l }); }
+  }
+  if (t && t.zone === 'moss') pool.forEach(p => { if (ANIMAL[p.id].tame) p.w *= 3; });
+  return weighted(pool).id;
+}
+function spawnAnimal(id, x, y, stage, moss) {
   const a = ANIMAL[id]; stage = Math.max(1, Math.min(8, stage || 1));
   const hp = Math.round(STAGE_ANIMAL_HP[stage - 1] * a.hpM);
   const ang = rand(0, Math.PI * 2);
-  W.animals.push({ sp: id, x, y: y + 6, hp, maxHp: hp, stage, vx: Math.cos(ang) * a.spd, vy: Math.sin(ang) * a.spd * 0.6, facing: 1, t: rand(0, 5), life: 50, cd: 1, hurt: 0, wanderT: 0.6, fleeT: 0, moving: true, tameCd: 0, dead: false });
+  W.animals.push({ sp: id, x, y: y + 6, hp, maxHp: hp, stage, vx: Math.cos(ang) * a.spd, vy: Math.sin(ang) * a.spd * 0.6, facing: 1, t: rand(0, 5), life: 50, cd: 1, hurt: 0, wanderT: 0.6, fleeT: 0, moving: true, tameCd: 0, dead: false, moss: !!moss });
   addFloater(x, y - 70, `${a.name} appeared!`, '#c0ff9a', 14);
 }
 function hitAnimal(an, dmg, crit) {
@@ -1281,7 +1507,7 @@ function tryTame() {
   const a = ANIMAL[an.sp];
   if (S.treats < 1) { UI.feed(`You need a Treat to tame the ${a.name}. Pip the Merchant sells them.`); an.tameCd = 1.5; return true; }
   S.treats--;
-  const chance = Math.min(0.9, 0.3 + abilityLevel(an.sp) * 0.08 + (an.hp < an.maxHp * 0.5 ? 0.25 : 0));
+  const chance = Math.min(0.95, 0.3 + abilityLevel(an.sp) * 0.08 + (an.hp < an.maxHp * 0.5 ? 0.25 : 0) + (an.moss ? LANDD.moss.bonus(landLvl('moss')) : 0));
   if (Math.random() < chance) {
     const rar = weighted(RARITIES);
     const pet = { uid: S.nextUid++, sp: an.sp, rar: rar.id, lvl: 1, xp: 0, name: a.name };
@@ -1310,14 +1536,14 @@ function updateAnimals(dt) {
     else { an.wanderT -= dt; if (an.wanderT <= 0) { an.wanderT = rand(0.8, 2.5); const ang = rand(0, Math.PI * 2); const sp = Math.random() < 0.3 ? 0 : a.spd * 0.35; an.vx = Math.cos(ang) * sp; an.vy = Math.sin(ang) * sp; } tvx = an.vx; tvy = an.vy; }
     let nx = an.x + tvx * dt, ny = an.y + tvy * dt;
     if (inPond(nx, ny, 6) && !a.fly) { an.wanderT = 0; an.vx = -an.vx; an.vy = -an.vy; nx = an.x; ny = an.y; }
-    an.x = Math.max(90, Math.min(WORLD_W - 90, nx)); an.y = Math.max(110, Math.min(WORLD_H - 80, ny));
+    an.x = Math.max(W.B.x0 + 90, Math.min(W.B.x1 - 90, nx)); an.y = Math.max(W.B.y0 + 110, Math.min(W.B.y1 - 80, ny));
     an.moving = Math.abs(tvx) + Math.abs(tvy) > 5;
     if (Math.abs(tvx) > 3) an.facing = tvx > 0 ? 1 : -1;
   }
 }
 function hurtPlayer(dmg, src) {
   const p = W.player; dmg = Math.round(dmg * (1 - ST.armor));
-  p.hp -= dmg; p.hurtT = 0.35; p.lastHurt = 0; W.shake = 0.12;
+  p.hp -= dmg; p.hurtT = 0.35; p.lastHurt = 0; W.shake = 0.12; S.flags.hurt = true;
   addFloater(p.x, p.y - 70, `-${dmg}`, '#ff5050', 18, { stroke: true });
   SFX.hurt();
   if (p.hp <= 0) {
@@ -1388,7 +1614,7 @@ function updateItems(dt) {
     const a = W.acorns[i]; a.life -= dt;
     if (dist(a, p) < 34) {
       if (S.acorns >= 10) { if (!a.fullMsg) { a.fullMsg = true; UI.feed('Acorn pouch is full (10)! Press R to use one.'); } }
-      else { S.acorns++; W.acorns.splice(i, 1); addFloater(a.x, a.y - 40, '+1 Growth Acorn', '#e8d080', 15); SFX.pickup(); UI.refreshHUD(); continue; }
+      else { S.acorns++; S.flags.acorn = true; W.acorns.splice(i, 1); addFloater(a.x, a.y - 40, '+1 Growth Acorn', '#e8d080', 15); SFX.pickup(); UI.refreshHUD(); continue; }
     }
     if (a.life <= 0) W.acorns.splice(i, 1);
   }
@@ -1433,14 +1659,15 @@ function update(dt) {
   let mx = 0, my = 0;
   if (keys['KeyW'] || keys['ArrowUp']) my -= 1; if (keys['KeyS'] || keys['ArrowDown']) my += 1;
   if (keys['KeyA'] || keys['ArrowLeft']) mx -= 1; if (keys['KeyD'] || keys['ArrowRight']) mx += 1;
+  if (TOUCH.joy) { mx = TOUCH.vx; my = TOUCH.vy; }
   const len = Math.hypot(mx, my);
   p.moving = len > 0;
   if (len) {
     const sp = 215 * ST.move;
-    mx /= len; my /= len; p.facing = mx > 0 ? 1 : mx < 0 ? -1 : p.facing; p.walk += dt * 12;
+    const k = Math.min(1, len) / len; mx *= k; my *= k; p.facing = mx > 0 ? 1 : mx < 0 ? -1 : p.facing; p.walk += dt * 12;
     moveWithCollision(p, mx * sp * dt, my * sp * dt);
   }
-  if (mouse.down || keys['Space']) { if (mouse.down && !len) p.facing = mouse.wx >= p.x ? 1 : -1; tryAttack(); }
+  if (mouse.down || keys['Space'] || TOUCH.chop) { if (mouse.down && !len) p.facing = mouse.wx >= p.x ? 1 : -1; tryAttack(); }
   p.cd -= dt; p.swingT = Math.max(0, p.swingT - dt * 4); p.hurtT -= dt; p.lastHurt += dt; p.tooHardT -= dt;
   if (p.lastHurt > 4 && p.hp < ST.maxHp) p.hp = Math.min(ST.maxHp, p.hp + ST.maxHp * 0.05 * dt);
   for (const k in W.buffs) W.buffs[k] = Math.max(0, W.buffs[k] - dt);
@@ -1464,12 +1691,13 @@ function update(dt) {
   S.pos.x = p.x; S.pos.y = p.y;
   W.saveTimer -= dt; if (W.saveTimer <= 0) { W.saveTimer = 30; Save.write(true); }
   W.hudT = (W.hudT || 0) - dt; if (W.hudT <= 0) { W.hudT = 0.25; UI.refreshHUD(); }
+  W.unlockT -= dt; if (W.unlockT <= 0) { W.unlockT = 1; checkUnlocks(); }
 }
 function moveWithCollision(p, dx, dy) {
   const blocked = (x, y) => {
-    if (x < 70 || x > WORLD_W - 70 || y < 90 || y > WORLD_H - 60) return true;
+    const B = W.B; if (x < B.x0 + 70 || x > B.x1 - 70 || y < B.y0 + 90 || y > B.y1 - 60) return true;
     if (inPond(x, y, 0)) return true;
-    for (const b of BUILDINGS) { const c = buildingCol(b); if (x > c.x && x < c.x + c.w && y > c.y && y < c.y + c.h) return true; }
+    for (const b of visBuildings()) { const c = buildingCol(b); if (x > c.x && x < c.x + c.w && y > c.y && y < c.y + c.h) return true; }
     for (const t of W.trees) if ((t.x - x) ** 2 + ((t.y - y) * 1.6) ** 2 < (t.r + 8) ** 2) return true;
     if ((x - CAMP.x) ** 2 + ((y - CAMP.y) * 1.5) ** 2 < 26 ** 2) return true;
     return false;
@@ -1479,7 +1707,7 @@ function moveWithCollision(p, dx, dy) {
 }
 function getInteractable() {
   const p = W.player; let best = null, bd = 80;
-  for (const n of NPCS) { const d = Math.hypot(n.x - p.x, n.y - p.y); if (d < bd) { bd = d; best = { kind: 'npc', o: n, label: `[E] Talk to ${n.name}` }; } }
+  for (const n of visNPCs()) { const d = Math.hypot(n.x - p.x, n.y - p.y); if (d < bd) { bd = d; best = { kind: 'npc', o: n, label: `[E] Talk to ${n.name}` }; } }
   const b = BUILDINGS.find(b => b.id === 'board'); const bdd = Math.hypot(b.x + b.w / 2 - p.x, b.y + b.h - p.y);
   if (bdd < Math.min(bd, 70)) { best = { kind: 'board', label: '[E] Read the Notice Board (Patch Notes)' }; bd = bdd; }
   const an = W.animals.find(a => ANIMAL[a.sp].tame && dist(a, p) < 75);
@@ -1516,9 +1744,11 @@ function render() {
   const p = W.player, z = VIEW.zoom;
   ctx.setTransform(VIEW.dpr, 0, 0, VIEW.dpr, 0, 0);
   const vw = VIEW.w / z, vh = VIEW.h / z;
-  cam.x = Math.max(0, Math.min(WORLD_W - vw, p.x - vw / 2));
-  cam.y = Math.max(0, Math.min(WORLD_H - vh, p.y - 30 - vh / 2));
-  if (vw > WORLD_W) cam.x = (WORLD_W - vw) / 2; if (vh > WORLD_H) cam.y = (WORLD_H - vh) / 2;
+  const B = W.B, mg = 60;
+  const bx0 = Math.max(0, B.x0 - mg), bx1 = Math.min(WORLD_W, B.x1 + mg), by0 = Math.max(0, B.y0 - mg), by1 = Math.min(WORLD_H, B.y1 + mg);
+  cam.x = Math.max(bx0, Math.min(bx1 - vw, p.x - vw / 2));
+  cam.y = Math.max(by0, Math.min(by1 - vh, p.y - 30 - vh / 2));
+  if (vw > bx1 - bx0) cam.x = (bx0 + bx1 - vw) / 2; if (vh > by1 - by0) cam.y = (by0 + by1 - vh) / 2;
   let sx = 0, sy = 0; if (W.shake > 0) { sx = rand(-4, 4) * W.shake * 8; sy = rand(-4, 4) * W.shake * 8; }
   ctx.fillStyle = '#1e2a16'; ctx.fillRect(0, 0, VIEW.w, VIEW.h);
   ctx.save(); ctx.scale(z, z); ctx.translate(-cam.x + sx, -cam.y + sy);
@@ -1526,6 +1756,7 @@ function render() {
   const t = W.time;
   // water shimmer
   for (const pd of PONDS) for (let i = 0; i < 3; i++) { const ph = (t * 0.4 + i / 3) % 1; ctx.strokeStyle = `rgba(255,255,255,${0.25 * (1 - ph)})`; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(pd.x + Math.sin(i * 2) * pd.rx * 0.3, pd.y + Math.cos(i * 3) * pd.ry * 0.3, 10 + ph * 30, 4 + ph * 12, 0, 0, Math.PI * 2); ctx.stroke(); }
+  for (const z of W.zones) drawZone(ctx, z, t, true);
   // campfire (flat)
   drawCampfire(ctx, CAMP.x, CAMP.y, t);
   // stumps & saplings (flat layer)
@@ -1542,12 +1773,13 @@ function render() {
   const tgt = (!UI.isBlocking() && ST.tool) ? findTarget() : null;
   const list = [];
   for (const tr of W.trees) list.push({ y: tr.y, f: () => drawTree(tr, tgt && tgt.o === tr) });
-  for (const b of BUILDINGS) list.push({ y: b.y + b.h, f: () => drawBuilding(ctx, Object.assign({ flash: b.id === 'board' && !S.seenNotes }, b), t) });
-  for (const n of NPCS) list.push({ y: n.y, f: () => drawNPC(n, t) });
+  for (const b of visBuildings()) list.push({ y: b.y + b.h, f: () => drawBornBuilding(b, t) });
+  for (const n of visNPCs()) list.push({ y: n.y, f: () => drawNPC(n, t) });
+  for (const L of LURES) if (lureLvl(L.id)) list.push({ y: L.y, f: () => drawLure(ctx, L.id, L.x, L.y, t, lureLvl(L.id)) });
   for (const an of W.animals) list.push({ y: an.y, f: () => drawAnimalEnt(an, tgt && tgt.o === an) });
   for (const e of W.pets) list.push({ y: e.y, f: () => drawPetEnt(e) });
   for (const c of W.chests) list.push({ y: c.y, f: () => { ctx.globalAlpha = c.open ? Math.min(1, c.life) : 1; drawChest(ctx, c.x, c.y, c.open, t); ctx.globalAlpha = 1; } });
-  list.push({ y: p.y, f: () => drawPlayer(ctx, p, ST.tool, t) });
+  list.push({ y: p.y, f: () => { drawPlayer(ctx, p, ST.tool, t); if (lvlOf('compass')) drawCompass(p, t); } });
   list.sort((a, b) => a.y - b.y).forEach(o => o.f());
   // particles
   for (const q of W.parts) {
@@ -1611,14 +1843,14 @@ function drawTree(tr, targeted) {
     ctx.fillStyle = 'rgba(0,0,0,0.6)'; rrect(ctx, x - 2, y - 2, w + 4, 9, 4); ctx.fill();
     ctx.fillStyle = tr.hp / tr.maxHp > 0.35 ? '#7ad04a' : '#e0a030'; rrect(ctx, x, y, w * Math.max(0, tr.hp / tr.maxHp), 5, 2.5); ctx.fill();
   }
-  if (targeted || tr.hp < tr.maxHp) { ctx.font = '700 11px Nunito, sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,0.7)'; const lab = (tr.golden ? 'Golden ' : '') + TREE[tr.id].name; ctx.strokeText(lab, tr.x, tr.y + 34); ctx.fillStyle = tr.golden ? '#ffd34d' : '#fff'; ctx.fillText(lab, tr.x, tr.y + 34); }
+  if (targeted || tr.hp < tr.maxHp) { ctx.font = '700 11px Nunito, sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,0.7)'; const lab = (tr.golden ? 'Golden ' : '') + TREE[tr.id].name + (tr.zone ? ' · ' + LANDD[tr.zone].label : ''); ctx.strokeText(lab, tr.x, tr.y + 34); ctx.fillStyle = tr.golden ? '#ffd34d' : '#fff'; ctx.fillText(lab, tr.x, tr.y + 34); }
 }
 function drawNPC(n, t) {
   const look = Object.assign({}, NPC_LOOKS[n.id], { facing: 1 });
   ctx.save(); ctx.translate(0, Math.sin(t * 2 + n.x) * 0.8); drawHuman(ctx, n.x, n.y, look, t); ctx.restore();
   ctx.font = '800 12px Nunito, sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,0.7)';
   ctx.strokeText(n.name, n.x, n.y + 18); ctx.fillStyle = '#fff3c0'; ctx.fillText(n.name, n.x, n.y + 18);
-  const alert = (n.id === 'smith' && (S.quest === 0 || (!S.mechanic && S.level >= MECHANIC.level && S.stage >= MECHANIC.stage))) || (n.id === 'merchant' && (S.quest === 2 || S.quest === 3)) || (n.id === 'ranger' && S.quest === 4) || (n.id === 'smith' && S.quest === 5);
+  const alert = !S.met[n.id] || (n.id === 'smith' && (S.quest === 0 || (!S.mechanic && S.level >= MECHANIC.level && S.stage >= MECHANIC.stage))) || (n.id === 'merchant' && (S.quest === 2 || S.quest === 3)) || (n.id === 'ranger' && S.quest === 4) || (n.id === 'smith' && S.quest === 5);
   if (alert) { const b = Math.sin(t * 5) * 3; ctx.fillStyle = '#ffd34d'; ctx.strokeStyle = '#5a3a10'; ctx.lineWidth = 3; ctx.font = '900 26px Nunito, sans-serif'; ctx.strokeText('!', n.x, n.y - 72 + b); ctx.fillText('!', n.x, n.y - 72 + b); }
 }
 function drawAnimalEnt(an, targeted) {
@@ -1645,22 +1877,55 @@ function drawPetEnt(e) {
   ctx.strokeText(lab, e.x, y); ctx.fillStyle = r.color; ctx.fillText(lab, e.x, y);
 }
 function drawMinimap() {
-  const mw = 170, mh = mw * WORLD_H / WORLD_W, x0 = VIEW.w - mw - 14, y0 = VIEW.h - mh - 14;
-  const sc = mw / WORLD_W;
+  const B = W.B, bw = B.x1 - B.x0, bh = B.y1 - B.y0;
+  const mw = TOUCH.on || VIEW.w < 800 ? 120 : 170, mh = mw * bh / bw;
+  const X = VIEW.w - mw - 14, Y = TOUCH.on ? 72 : VIEW.h - mh - 14, sc = mw / bw;
+  const mx = (x) => X + (x - B.x0) * sc, my = (y) => Y + (y - B.y0) * sc;
   ctx.save();
-  ctx.fillStyle = 'rgba(30,20,10,0.75)'; rrect(ctx, x0 - 5, y0 - 5, mw + 10, mh + 10, 8); ctx.fill();
-  ctx.globalAlpha = 0.85; ctx.drawImage(W.mini, x0, y0, mw, mh); ctx.globalAlpha = 1;
-  ctx.strokeStyle = '#c9a26b'; ctx.lineWidth = 2; rrect(ctx, x0 - 5, y0 - 5, mw + 10, mh + 10, 8); ctx.stroke();
-  for (const b of BUILDINGS) { ctx.fillStyle = '#e8d0a0'; ctx.fillRect(x0 + b.x * sc, y0 + b.y * sc, Math.max(3, b.w * sc), Math.max(3, b.h * sc)); }
-  for (const t of W.trees) circle(ctx, x0 + t.x * sc, y0 + t.y * sc, 3.2, t.golden ? '#ffd34d' : '#2a7a1a');
-  for (const t of W.trees) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x0 + t.x * sc, y0 + t.y * sc, 3.2, 0, Math.PI * 2); ctx.stroke(); }
-  for (const pd of W.pending) circle(ctx, x0 + pd.x * sc, y0 + pd.y * sc, 2, '#bfe8a0');
-  for (const a of W.acorns) circle(ctx, x0 + a.x * sc, y0 + a.y * sc, 2.5, '#ffd34d');
-  for (const c of W.chests) circle(ctx, x0 + c.x * sc, y0 + c.y * sc, 3, '#ffb000');
-  for (const a of W.animals) circle(ctx, x0 + a.x * sc, y0 + a.y * sc, 2.5, ANIMAL[a.sp].beh === 'aggro' ? '#ff4a3a' : '#ffffff');
-  const p = W.player; circle(ctx, x0 + p.x * sc, y0 + p.y * sc, 4, '#ff3b3b'); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x0 + p.x * sc, y0 + p.y * sc, 4, 0, Math.PI * 2); ctx.stroke();
-  const vw = VIEW.w / VIEW.zoom, vh = VIEW.h / VIEW.zoom; ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.strokeRect(x0 + cam.x * sc, y0 + cam.y * sc, vw * sc, vh * sc);
+  ctx.fillStyle = 'rgba(30,20,10,0.75)'; rrect(ctx, X - 5, Y - 5, mw + 10, mh + 10, 8); ctx.fill();
+  ctx.globalAlpha = 0.85; ctx.drawImage(W.mini, X, Y, mw, mh); ctx.globalAlpha = 1;
+  ctx.strokeStyle = '#c9a26b'; ctx.lineWidth = 2; rrect(ctx, X - 5, Y - 5, mw + 10, mh + 10, 8); ctx.stroke();
+  ctx.beginPath(); ctx.rect(X, Y, mw, mh); ctx.clip();
+  for (const b of visBuildings()) { ctx.fillStyle = '#e8d0a0'; ctx.fillRect(mx(b.x), my(b.y), Math.max(3, b.w * sc), Math.max(3, b.h * sc)); }
+  for (const t of W.trees) { circle(ctx, mx(t.x), my(t.y), 3.2, t.golden ? '#ffd34d' : '#2a7a1a'); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(mx(t.x), my(t.y), 3.2, 0, Math.PI * 2); ctx.stroke(); }
+  for (const pd of W.pending) circle(ctx, mx(pd.x), my(pd.y), 2, '#bfe8a0');
+  for (const a of W.acorns) circle(ctx, mx(a.x), my(a.y), 2.5, '#ffd34d');
+  for (const c of W.chests) circle(ctx, mx(c.x), my(c.y), 3, '#ffb000');
+  for (const a of W.animals) circle(ctx, mx(a.x), my(a.y), 2.5, ANIMAL[a.sp].beh === 'aggro' ? '#ff4a3a' : '#ffffff');
+  const p = W.player; circle(ctx, mx(p.x), my(p.y), 4, '#ff3b3b'); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(mx(p.x), my(p.y), 4, 0, Math.PI * 2); ctx.stroke();
+  const vw = VIEW.w / VIEW.zoom, vh = VIEW.h / VIEW.zoom; ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.strokeRect(mx(cam.x), my(cam.y), vw * sc, vh * sc);
   ctx.restore();
+}
+function drawCompass(p, t) {
+  let best = null, bd = 1e9;
+  for (const tr of W.trees) { const d = Math.hypot(tr.x - p.x, tr.y - p.y); if (d < bd) { bd = d; best = tr; } }
+  const c = W.chests.find(c => !c.open); if (c) best = c, bd = Math.hypot(c.x - p.x, c.y - p.y);
+  if (!best || bd < 230) return;
+  const a = Math.atan2(best.y - p.y, best.x - p.x), R = 46, cx = p.x + Math.cos(a) * R, cy = p.y - 26 + Math.sin(a) * R * 0.7;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(a); ctx.globalAlpha = 0.75 + Math.sin(t * 5) * 0.2;
+  ctx.fillStyle = best.golden || best === c ? '#ffd34d' : '#9fe870'; ctx.strokeStyle = 'rgba(0,0,0,0.6)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(-6, -7); ctx.lineTo(-2, 0); ctx.lineTo(-6, 7); ctx.closePath(); ctx.stroke(); ctx.fill(); ctx.restore();
+}
+function drawBornBuilding(b, t) {
+  const born = W.born[b.id]; const k = born !== undefined ? Math.min(1, (t - born) / 0.8) : 1;
+  ctx.save();
+  if (k < 1) { const cx = b.x + b.w / 2, cy = b.y + b.h; const e = 1 - Math.pow(1 - k, 3); ctx.globalAlpha = k; ctx.translate(cx, cy); ctx.scale(0.6 + 0.4 * e, 0.6 + 0.4 * e); ctx.translate(-cx, -cy); }
+  drawBuilding(ctx, Object.assign({ flash: b.id === 'board' && S.notesSeen !== GAME_VERSION }, b), t);
+  ctx.restore();
+}
+function unlockNPC(id) {
+  if (S.npcs[id]) return;
+  S.npcs[id] = true; W.born[id] = W.time;
+  const b = BUILDINGS.find(x => x.id === id), n = NPCS.find(x => x.id === id);
+  if (b) { burst(b.x + b.w / 2, b.y + b.h - 20, ['#ffffff', '#e8dcc0', '#c9a26b'], 30, { type: 'spark', g: 40, max: 200 }); burst(b.x + b.w / 2, b.y + b.h, ['#9fe870', '#fff7a0'], 20, { type: 'leaf', g: 80 }); }
+  UI.banner('NEW ARRIVAL!', NPC_ARRIVALS[id], '#9fe870', portraitIcon(id));
+  UI.feed(`🏕 ${n.name} the ${n.title} has arrived at camp! Press E to say hello.`);
+  SFX.rare(); UI.refreshHUD();
+}
+function checkUnlocks() {
+  if (!S.npcs.ranger && S.flags.firstSale) unlockNPC('ranger');
+  else if (S.npcs.ranger && !S.npcs.hunter && S.chopped >= 20) unlockNPC('hunter');
+  else if (S.npcs.hunter && !S.npcs.forester && S.stage >= 2) unlockNPC('forester');
 }
 
 // ---------------- SOUND (tiny synth) ----------------
@@ -1708,9 +1973,11 @@ const UI = (() => {
       <div class="hs-row"><span class="lvl">Lv ${S.level}</span><div class="bar xp"><i style="width:${Math.min(100, S.xp / nextXp * 100)}%"></i><em>${fmt(S.xp)} / ${fmt(nextXp)} XP</em></div></div>
       <div class="hs-row"><span class="ico">❤</span><div class="bar hp"><i style="width:${p.hp / ST.maxHp * 100}%"></i><em>${Math.ceil(p.hp)} / ${ST.maxHp}</em></div></div>
       <div class="hs-row stage"><span class="ico">🌲</span><div><b>Stage ${S.stage}: ${STAGES[S.stage - 1].name}</b>${stgNext ? `<div class="bar st"><i style="width:${Math.min(100, (S.chopped - STAGES[S.stage - 1].req) / (stgNext.req - STAGES[S.stage - 1].req) * 100)}%"></i><em>${S.chopped} / ${stgNext.req} trees</em></div>` : '<div class="small">Max stage reached!</div>'}</div></div>
-      <div class="hs-row items"><span title="Growth Acorns — press R to speed up respawning trees" class="pill acorn" data-act="useAcorn">🌰 ${S.acorns}/10 <small>[R]</small></span><span class="pill" title="Treats for taming animals">🍖 ${S.treats}</span><span class="pill" title="Trees on the map">🌳 ${W.trees.length}/${ST.maxTrees}</span></div>
+      <div class="hs-row items">${S.flags.acorn || S.acorns ? `<span title="Growth Acorns — press R to speed up respawning trees" class="pill acorn" data-act="useAcorn">🌰 ${S.acorns}/10 <small>${TOUCH.on ? '' : '[R]'}</small></span>` : ''}${S.npcs.hunter ? `<span class="pill" title="Treats for taming animals">🍖 ${S.treats}</span>` : ''}<span class="pill" title="Trees on the map">🌳 ${W.trees.length}/${ST.maxTrees}</span></div>
       <div class="hs-row buffs">${W.buffs.surge > 0 ? `<span class="pill buff surge">🔥 Sap Surge ${Math.ceil(W.buffs.surge)}s</span>` : ''}${W.buffs.frenzy > 0 ? `<span class="pill buff frenzy">⚡ Frenzy ${Math.ceil(W.buffs.frenzy)}s</span>` : ''}</div>`;
     $('#objective').innerHTML = `<span>📜</span> ${esc(questText())}`;
+    $('#hb-best').style.display = S.npcs.hunter ? '' : 'none'; $('#hb-pets').style.display = S.pets.length ? '' : 'none';
+    if (TOUCH.on) Touch.refresh();
     // hotbar
     const hb = S.tools.slice(0, 5).map((t, i) => `<div class="hb-slot ${t.uid === S.equipped ? 'on' : ''}" data-act="equip" data-uid="${t.uid}" title="${esc(t.name)}"><img src="${toolIcon(t)}"><span class="k">${i + 1}</span><span class="n">${esc(t.name)}</span></div>`).join('');
     const tot = Object.values(S.logs).reduce((a, b) => a + b, 0);
@@ -1722,7 +1989,7 @@ const UI = (() => {
     setTimeout(() => el.classList.add('fade'), 6000); setTimeout(() => el.remove(), 7000);
     while ($('#feed').children.length > 6) $('#feed').firstChild.remove();
   }
-  function banner(title, sub, color, icon) { bannerQ.push({ title, sub, color, icon }); if (bannerQ.length > 6) bannerQ.splice(1, 1); }
+  function banner(title, sub, color, icon) { const same = bannerQ.find(b => b.title === title && /LEVEL UP|ABILITY|LURE|LAND/.test(title)); if (same) { Object.assign(same, { sub, color, icon }); return; } bannerQ.push({ title, sub, color, icon }); if (bannerQ.length > 6) bannerQ.splice(1, 1); }
   function tickBanners(dt) {
     bannerT -= dt;
     if (bannerT <= 0 && bannerQ.length) {
@@ -1753,7 +2020,7 @@ const UI = (() => {
   function renderDlg() {
     if (!dlg) return;
     const text = dlg.pages[dlg.page] || '';
-    $('#dlg-text').textContent = text.slice(0, Math.floor(dlg.chars));
+    const n = Math.floor(dlg.chars); $('#dlg-text').innerHTML = esc(text.slice(0, n)) + '<span class="ghost">' + esc(text.slice(n)) + '</span>';
     const done = dlg.chars >= text.length;
     const last = dlg.page >= dlg.pages.length - 1;
     const ch = $('#dlg-choices');
@@ -1787,10 +2054,11 @@ const UI = (() => {
     smith: ['The forge is hot and so am I — ready to work!', 'Every great axe starts as three humble parts.', 'Bram used to say a sharp blade saves a tired arm. He was right.', 'Need something forged? I\'ve got coal to burn!'],
     merchant: ['Pip\'s Peddlery! Logs bought, goods sold, smiles free!', 'Oh-ho! Is that sap I smell? Business is booming!', 'Handles, treats, upgrades... what\'ll it be, friend?', 'I pay fair prices. Mostly. Okay, always!'],
     ranger: ['Mm. The forest watches those who take from it.', 'Respect the woods and they\'ll keep giving.', 'Permits keep the forest healthy. And my paperwork tidy.', 'Saw a strange glow in the deep woods last night...'],
+    forester: ['The soil is singing today. Can you hear it?', 'Every patch of land has its own little gift.', 'Plant kindness, harvest logs! ...That\'s how the saying goes, right?', 'The meadows are buzzing — the animals love them.'],
     hunter: ['Shh... something\'s rustling in the canopy.', 'Every creature out there has a gift, if you\'re skilled enough.', 'Animals hide in the trees. Chop one down and see what runs out.', 'A good hunter knows when to swing — and when to offer a treat.'],
   };
   function talk(id) {
-    const npc = NPCS.find(n => n.id === id);
+    const npc = NPCS.find(n => n.id === id); S.met[id] = true;
     const base = { who: id, name: npc.name };
     const pick = (a) => a[Math.floor(Math.random() * a.length)];
     if (id === 'smith') {
@@ -1808,7 +2076,7 @@ const UI = (() => {
         { label: 'Workbench (craft tools)', fn: () => openPanel('smith', 'craft') },
         { label: 'Upgrade my tools', fn: () => openPanel('smith', 'rack') },
         { label: 'Forge parts', fn: () => openPanel('smith', 'forge') },
-        { label: 'Attachments', fn: () => openPanel('smith', 'attach') },
+        ...(S.stage >= 2 ? [{ label: 'Attachments', fn: () => openPanel('smith', 'attach') }] : []),
         ...(S.stage >= MECHANIC.stage || S.mechanic ? [{ label: S.mechanic ? 'Mechanic\'s Bench' : 'Mechanic\'s Bench (NEW!)', fn: () => openPanel('smith', 'mech') }] : []),
         { label: 'Leave', fn: null },
       ] }));
@@ -1819,7 +2087,7 @@ const UI = (() => {
         { label: 'Sell logs', fn: () => openPanel('merchant', 'sell') },
         { label: 'Camp upgrades', fn: () => openPanel('merchant', 'upg') },
         { label: 'Tool handles' + (S.mechanic ? ' & engines' : ''), fn: () => openPanel('merchant', 'handles') },
-        { label: 'Supplies (treats)', fn: () => openPanel('merchant', 'supplies') },
+        ...(S.npcs.hunter || S.flags.acorn ? [{ label: 'Supplies', fn: () => openPanel('merchant', 'supplies') }] : []),
         { label: 'Leave', fn: null },
       ] }));
     }
@@ -1839,8 +2107,19 @@ const UI = (() => {
         'Sometimes an animal bolts out when a tree falls. Swing at it to hunt it — some will fight back, mind.',
         'Every creature you hunt teaches you something. Hunt enough of one kind and its ABILITY grows stronger. It\'s all in the Bestiary.',
         'Animals with a paw mark 🐾 can be tamed instead. Offer a Treat with F. A tame pet will help you chop!',
+        'And if you want a particular critter, build me a LURE around camp. Burrows, salt licks, bird feeders... they bring the animals to you.',
       ] : [pick(GREET.hunter)];
-      return dialogue(Object.assign(base, { pages, choices: [{ label: 'Bestiary', fn: () => openPanel('hunter', 'best') }, { label: 'My pets', fn: () => openPanel('hunter', 'pets') }, { label: 'Leave', fn: null }] }));
+      return dialogue(Object.assign(base, { pages, choices: [{ label: 'Bestiary', fn: () => openPanel('hunter', 'best') }, { label: 'My pets', fn: () => openPanel('hunter', 'pets') }, { label: 'Lures', fn: () => openPanel('hunter', 'lures') }, { label: 'Leave', fn: null }] }));
+    }
+    if (id === 'forester') {
+      const first = !S.foresterMet; S.foresterMet = true;
+      const pages = first ? [
+        'Oh! Hello there. I\'m Fern. I heard the forest was waking up again, so I came to help it grow.',
+        'Trees aren\'t all the same, you know — it\'s the ground beneath them that matters. Let me shape the land for you.',
+        'RICH SOIL makes trees give more logs. MEADOWS draw in animals. Later I can grow sunny glades, mossy hollows... even fairy rings!',
+        'Each patch shows up on your map. Trees that happen to sprout on one get its gift. More levels, more patches!',
+      ] : [pick(GREET.forester)];
+      return dialogue(Object.assign(base, { pages, choices: [{ label: 'Land shaping', fn: () => openPanel('forester', 'land') }, { label: 'Leave', fn: null }] }));
     }
   }
   function giveStarterAxe() {
@@ -1856,10 +2135,13 @@ const UI = (() => {
     smith: [['craft', '🔨 Workbench'], ['rack', '🪓 Tool Rack'], ['forge', '⚒ Forge Parts'], ['attach', '🔩 Attachments'], ['mech', '🔧 Mechanic']],
     merchant: [['sell', '🪵 Sell Logs'], ['upg', '⬆ Camp Upgrades'], ['handles', '🪚 Handles & Engines'], ['supplies', '🍖 Supplies']],
     ranger: [['permits', '📜 Permits']],
-    hunter: [['best', '📖 Bestiary'], ['pets', '🐾 Pets']],
+    hunter: [['best', '📖 Bestiary'], ['pets', '🐾 Pets'], ['lures', '🪤 Lures']],
+    forester: [['land', '🌱 Land Shaping']],
     inv: [['logs', '🪵 Logs'], ['coll', '📦 Part Collection'], ['stats', '📊 Stats'], ['rack', '🪓 Tool Rack'], ['best', '📖 Bestiary'], ['pets', '🐾 Pets']],
   };
-  const PANEL_TITLES = { smith: "Hilda's Forge", merchant: "Pip's Peddlery", ranger: 'Ranger Hut', hunter: "Rowan's Lodge", inv: 'Inventory' };
+  const PANEL_TITLES = { smith: "Hilda's Forge", merchant: "Pip's Peddlery", ranger: 'Ranger Hut', hunter: "Rowan's Lodge", forester: "Fern's Garden", inv: 'Inventory' };
+  const TAB_SHOW = { mech: () => S.stage >= MECHANIC.stage || S.mechanic, attach: () => S.stage >= 2, supplies: () => S.npcs.hunter || S.flags.acorn, best: () => S.npcs.hunter, pets: () => S.npcs.hunter, lures: () => S.npcs.hunter };
+  const hiddenNote = (n, what) => n > 0 ? `<div class="hidden-note">🔒 ${n} more ${what} will appear as you progress...</div>` : '';
   const craftSel = { type: 'axe', parts: {}, name: '' };
   function openPanel(npc, tab) {
     panel = { npc, tab: tab || TAB_DEFS[npc][0][0] };
@@ -1869,7 +2151,7 @@ const UI = (() => {
   function closePanel() { panel = null; $('#panel').classList.add('hidden'); hideTip(); refreshHUD(); }
   function renderPanel() {
     if (!panel) return;
-    const tabs = TAB_DEFS[panel.npc].filter(([k]) => k !== 'mech' || S.stage >= MECHANIC.stage || S.mechanic);
+    const tabs = TAB_DEFS[panel.npc].filter(([k]) => !TAB_SHOW[k] || TAB_SHOW[k]());
     const body = (TABS[panel.tab] || (() => ''))();
     const scroll = $('#panel .pn-body') ? $('#panel .pn-body').scrollTop : 0;
     $('#panel').innerHTML = `<div class="pn-box">
@@ -1909,25 +2191,26 @@ const UI = (() => {
     return `<div class="note">Sell price bonus: <b>+${Math.round((ST.value - 1) * 100)}%</b> (Timber Haggler, abilities & attachments)</div>${html}<div class="row total"><div class="rn"><b>Everything</b></div><div class="rv">🪙 ${fmt(total)}</div><button class="btn gold" data-act="sellAll">Sell All</button></div>`;
   };
   // ---- Upgrades
-  TABS.upg = () => UPGRADES.map(u => {
+  TABS.upg = () => { const vis = UPGRADES.filter(u => u.show()); return vis.map(u => {
     const l = lvlOf(u.id), max = l >= u.max, c = upgCost(u, l);
     return `<div class="row"><div class="ri emoji">${u.icon}</div><div class="rn"><b>${u.name} <span class="lv">${l}/${u.max}</span></b><small>${esc(u.desc(l))}</small><div class="pips">${Array.from({ length: u.max }, (_, i) => `<i class="${i < l ? 'on' : ''}"></i>`).join('')}</div></div>
       ${max ? '<div class="maxed">MAXED</div>' : `<div class="rv">${costHTML(c)}</div><button class="btn ${S.coins >= c ? '' : 'dis'}" data-act="upg" data-id="${u.id}">Buy</button>`}</div>`;
-  }).join('');
+  }).join('') + hiddenNote(UPGRADES.length - vis.length, 'upgrades'); };
   // ---- Part chains (shop)
   function chainHTML(slot) {
     const list = PARTS[slot].filter(p => !p.special);
-    let prevOwned = true;
-    const rows = list.map(p => {
-      const owned = !!S.parts[p.id]; let right;
-      if (owned) right = `<div class="owned">✓ In collection</div>`;
-      else if (prevOwned) right = `<div class="rv">${costHTML(p.cost, p.logs)}</div><button class="btn ${canAfford(p.cost, p.logs) ? '' : 'dis'}" data-act="buyPart" data-id="${p.id}">${SLOT_SHOP[slot] === 'smith' ? 'Forge' : 'Buy'}</button>`;
-      else right = `<div class="locked">🔒 Requires ${esc(list[list.indexOf(p) - 1].name)}</div>`;
-      const r = `<div class="row ${owned ? 'own' : ''} ${!owned && !prevOwned ? 'lockedrow' : ''}"><img class="ri" src="${partIcon(p.id)}"><div class="rn"><b>T${p.tier} ${esc(p.name)}</b><small>${partStatLine(p)}</small></div>${right}</div>`;
-      prevOwned = owned; return r;
+    const nextIdx = list.findIndex(p => !S.parts[p.id]);
+    const shown = nextIdx < 0 ? list : list.slice(0, nextIdx + 1);
+    const rows = shown.map(p => {
+      const owned = !!S.parts[p.id];
+      const right = owned ? `<div class="owned">✓ In collection</div>` : `<div class="rv">${costHTML(p.cost, p.logs)}</div><button class="btn ${canAfford(p.cost, p.logs) ? '' : 'dis'}" data-act="buyPart" data-id="${p.id}">${SLOT_SHOP[slot] === 'smith' ? 'Forge' : 'Buy'}</button>`;
+      return `<div class="row ${owned ? 'own' : 'nextrow'}"><img class="ri" src="${partIcon(p.id)}"><div class="rn"><b>T${p.tier} ${esc(p.name)} ${owned ? '' : '<span class="newtag">NEXT</span>'}</b><small>${partStatLine(p)}</small></div>${right}</div>`;
     }).join('');
-    const sp = PARTS[slot].filter(p => p.special).map(p => `<div class="row special ${S.parts[p.id] ? 'own' : ''}"><img class="ri ${S.parts[p.id] ? '' : 'sil'}" src="${partIcon(p.id)}"><div class="rn"><b>★ ${S.parts[p.id] ? esc(p.name) : '???'}</b><small>${S.parts[p.id] ? partStatLine(p) + ' — ' + esc(p.desc) : `Rare drop from chopping ${TREE[p.src].name} trees`}</small></div>${S.parts[p.id] ? '<div class="owned">✓ Found</div>' : '<div class="locked">Tree drop only</div>'}</div>`).join('');
-    return `<h3>${SLOT_PLURAL[slot]}</h3>${rows}${sp}`;
+    const found = PARTS[slot].filter(p => p.special && S.parts[p.id]);
+    const hiddenSp = PARTS[slot].filter(p => p.special && !S.parts[p.id] && TREE[p.src].stage <= S.stage).length;
+    const sp = found.map(p => `<div class="row special own"><img class="ri" src="${partIcon(p.id)}"><div class="rn"><b>★ ${esc(p.name)}</b><small>${partStatLine(p)} — ${esc(p.desc)}</small></div><div class="owned">✓ Found</div></div>`).join('');
+    const rest = list.length - shown.length;
+    return `<h3>${SLOT_PLURAL[slot]}</h3>${rows}${sp}${rest > 0 ? `<div class="hidden-note">🔒 ${rest} stronger ${SLOT_PLURAL[slot].toLowerCase()} — buy the next one to reveal it</div>` : ''}${hiddenSp ? `<div class="hidden-note sp">★ Rumour has it a rare ${SLOT_NAMES[slot].toLowerCase()} is hidden inside one of your trees...</div>` : ''}`;
   }
   TABS.handles = () => `<div class="note">Each part needs the previous tier first. Parts are permanent — use them in as many tools as you like.</div>` + chainHTML('handle') + (S.mechanic ? chainHTML('engine') : `<div class="note dim">🔧 Chainsaw engines unlock once Hilda builds a Mechanic's Bench.</div>`);
   TABS.forge = () => `<div class="note">Hilda forges blades and binders from coins and logs. Each tier requires the one before it.</div>` + chainHTML('blade') + chainHTML('binder') + (S.mechanic ? chainHTML('bar') + chainHTML('chain') : '');
@@ -1936,11 +2219,11 @@ const UI = (() => {
     return `<div class="row"><div class="ri emoji">🍖</div><div class="rn"><b>Treat</b><small>Offer to animals marked 🐾 (press F) to tame them as pets. You have ${S.treats}.</small></div><div class="rv">${costHTML(c)}</div><button class="btn ${S.coins >= c ? '' : 'dis'}" data-act="treat" data-n="1">Buy 1</button><button class="btn ${S.coins >= c * 5 ? '' : 'dis'}" data-act="treat" data-n="5">Buy 5</button></div>
     <div class="row"><div class="ri emoji">🌰</div><div class="rn"><b>Growth Acorn</b><small>Takes seconds off every growing tree's respawn timer. Usually found on the map. You have ${S.acorns}/10.</small></div><div class="rv">${costHTML(c * 3)}</div><button class="btn ${S.coins >= c * 3 && S.acorns < 10 ? '' : 'dis'}" data-act="buyAcorn">Buy 1</button></div>`; };
   // ---- Attachments
-  TABS.attach = () => `<div class="note">Attachments are permanent — buy once, fit onto any compatible tool in the Tool Rack. Axes have ${ATT_SLOTS.axe} slots, chainsaws ${ATT_SLOTS.chainsaw}.</div>` + ATTACHMENTS.map(a => {
+  TABS.attach = () => { const vis = ATTACHMENTS.filter(a => a.stage <= S.stage && (a.for.length > 1 || a.for[0] !== 'chainsaw' || S.mechanic)); return `<div class="note">Attachments are permanent — buy once, fit onto any compatible tool in the Tool Rack. Axes have ${ATT_SLOTS.axe} slots, chainsaws ${ATT_SLOTS.chainsaw}.</div>` + vis.map(a => {
     const owned = S.atts[a.id], lock = S.stage < a.stage || (a.for.length === 1 && a.for[0] === 'chainsaw' && !S.mechanic);
     return `<div class="row ${owned ? 'own' : ''} ${lock ? 'lockedrow' : ''}"><div class="ri emoji">${attEmoji(a)}</div><div class="rn"><b>${esc(a.name)}</b><small>${esc(a.desc)} · Fits: ${a.for.map(x => x === 'axe' ? 'Axes' : 'Chainsaws').join(', ')}</small></div>
     ${owned ? '<div class="owned">✓ Owned</div>' : lock ? `<div class="locked">🔒 ${S.stage < a.stage ? 'Stage ' + a.stage : 'Needs Mechanic\'s Bench'}</div>` : `<div class="rv">${costHTML(a.cost)}</div><button class="btn ${S.coins >= a.cost ? '' : 'dis'}" data-act="buyAtt" data-id="${a.id}">Buy</button>`}</div>`;
-  }).join('');
+  }).join('') + hiddenNote(ATTACHMENTS.length - vis.length, 'attachments'); };
   function attEmoji(a) { return { grip: '🧤', whet: '🪨', funnel: '🫙', hook: '🪝', clover: '🍀', feather: '🪶', pouch: '👝', gild: '✨', sigil: '📘', rune: '🔺', carb: '⚙', dust: '🌪', grinder: '💎', heart: '💚' }[a.icon] || '🔩'; }
   // ---- Mechanic
   TABS.mech = () => {
@@ -2013,15 +2296,16 @@ const UI = (() => {
     }).join('');
   };
   // ---- Permits
-  TABS.permits = () => `<div class="note">Permits let a tree type grow on your map. Ticked trees are picked at random when a tree respawns. Stronger trees need a stronger blade (Hardness).</div>` + TREES.map(t => {
+  TABS.permits = () => `<div class="note">Permits let a tree type grow on your map. Ticked trees are picked at random when a tree respawns. Stronger trees need a stronger blade (Hardness).</div>` + TREES.filter(t => t.stage <= S.stage).map(t => {
     const own = S.permits[t.id], lock = t.stage > S.stage;
     return `<div class="row ${lock ? 'lockedrow' : ''} ${own ? 'own' : ''}"><img class="ri tree ${lock ? 'sil' : ''}" src="${treeIcon(t.id)}"><div class="rn"><b>${lock ? '???' : esc(t.name)}</b><small>${lock ? `Unlocks at Stage ${t.stage}: ${STAGES[t.stage - 1].name}` : `HP ${fmt(t.hp)} · Hardness ${t.hard} · ${t.logs[0]}-${t.logs[1]} logs worth ${fmt(t.value)} each · ${t.xp} XP`}${!lock && ST.hard < t.hard ? `<span class="warn">⚠ Your equipped blade is too weak (Hardness ${ST.hard}) — you'll only do 30% damage</span>` : ''}</small></div>
-      ${lock ? '<div class="locked">🔒</div>' : own ? `<label class="tog"><input type="checkbox" data-act="toggleTree" data-id="${t.id}" ${S.active[t.id] ? 'checked' : ''}><span>${S.active[t.id] ? 'Growing' : 'Off'}</span></label>` : `<div class="rv">${costHTML(t.permit)}</div><button class="btn ${S.coins >= t.permit ? '' : 'dis'}" data-act="permit" data-id="${t.id}">Buy Permit</button>`}</div>`;
-  }).join('');
+      ${lock ? '<div class="locked">🔒</div>' : own ? (t.id === 'oak' && !TREES.some(x => x.id !== 'oak' && S.permits[x.id]) ? '<div class="owned">✓ Free</div>' : `<label class="tog"><input type="checkbox" data-act="toggleTree" data-id="${t.id}" ${S.active[t.id] ? 'checked' : ''}><span>${S.active[t.id] ? 'Growing' : 'Off'}</span></label>`) : `<div class="rv">${costHTML(t.permit)}</div><button class="btn ${S.coins >= t.permit ? '' : 'dis'}" data-act="permit" data-id="${t.id}">Buy Permit</button>`}</div>`;
+  }).join('') + (S.stage < STAGES.length ? `<div class="hidden-note">🔒 New kinds of trees grow deeper in the forest — chop ${STAGES[S.stage].req - S.chopped} more trees to find them</div>` : '');
   // ---- Bestiary
   TABS.best = () => {
     const found = ANIMALS.filter(a => S.best[a.id]).length;
-    return `<div class="note">Hunted <b>${found}/${ANIMALS.length}</b> species · ${S.hunted} animals total. Abilities level up at ${ABILITY_TIERS.join(' / ')} hunted.</div><div class="best">` + ANIMALS.map(a => {
+    const vis = ANIMALS.filter(a => S.best[a.id] || (!a.rare && a.stage <= S.stage));
+    return `<div class="note">Hunted <b>${found}</b> species · ${S.hunted} animals total. Abilities level up at ${ABILITY_TIERS.join(' / ')} hunted.</div><div class="best">` + vis.map(a => {
       const c = S.best[a.id] || 0, l = abilityLevel(a.id), known = c > 0;
       const next = ABILITY_TIERS[l]; const prev = l ? ABILITY_TIERS[l - 1] : 0;
       const where = TREES.filter(t => t.animals.includes(a.id)).map(t => t.name).join(', ') || 'Any tree (very rare)';
@@ -2029,8 +2313,8 @@ const UI = (() => {
         <div class="bk">Hunted: <b>${c}</b></div>
         <div class="ba"><b>${known ? esc(a.ability) : 'Unknown ability'}</b> ${known ? `<span class="roman">${['—', 'I', 'II', 'III', 'IV', 'V'][l]}</span>` : ''}<small>${known ? esc(a.aDesc) : 'Hunt one to reveal'}</small></div>
         ${l < 5 ? `<div class="bar sm"><i style="width:${(c - prev) / (next - prev) * 100}%"></i><em>${c}/${next} for Lv ${l + 1}</em></div>` : '<div class="maxed">MAX LEVEL</div>'}
-        <div class="bw">Found in: ${esc(known || a.stage <= S.stage ? where : '???')}</div></div>`;
-    }).join('') + '</div>';
+        <div class="bw">Found in: ${esc(where)}</div></div>`;
+    }).join('') + '</div>' + hiddenNote(ANIMALS.length - vis.length, 'animals live deeper in the forest and');
   };
   // ---- Pets
   TABS.pets = () => {
@@ -2043,12 +2327,25 @@ const UI = (() => {
   };
   // ---- Inventory
   TABS.logs = () => { const rows = TREES.filter(t => S.logs[t.id] > 0); return rows.length ? rows.map(t => `<div class="row"><img class="ri" src="${logIcon(t.id)}"><div class="rn"><b>${t.name} Logs</b><small>Worth ${fmt(t.value * ST.value)} each at Pip's</small></div><div class="rv"><b>× ${fmt(S.logs[t.id])}</b></div></div>`).join('') : '<div class="empty">No logs. Chop, chop!</div>'; };
-  TABS.coll = () => Object.keys(PARTS).filter(s => S.mechanic || ['handle', 'blade', 'binder'].includes(s)).map(slot => `<h3>${SLOT_PLURAL[slot]} <small>${PARTS[slot].filter(p => S.parts[p.id]).length}/${PARTS[slot].length}</small></h3><div class="coll">${PARTS[slot].map(p => `<div class="ci ${S.parts[p.id] ? '' : 'unk'} ${p.special ? 'sp' : ''}" data-tip="${esc((S.parts[p.id] ? p.name : '???') + '|' + (S.parts[p.id] ? partStatLine(p) : p.special ? 'Rare drop: ' + TREE[p.src].name : 'Tier ' + p.tier) + (p.desc && S.parts[p.id] ? '|' + p.desc : ''))}"><img src="${partIcon(p.id)}"></div>`).join('')}</div>`).join('') + `<h3>Attachments <small>${Object.keys(S.atts).length}/${ATTACHMENTS.length}</small></h3><div class="coll">${ATTACHMENTS.map(a => `<div class="ci emoji ${S.atts[a.id] ? '' : 'unk'}" data-tip="${esc(a.name + '|' + a.desc)}">${attEmoji(a)}</div>`).join('')}</div>`;
+  TABS.coll = () => Object.keys(PARTS).filter(s => S.mechanic || ['handle', 'blade', 'binder'].includes(s)).map(slot => {
+    const list = PARTS[slot].filter(p => !p.special); const ni = list.findIndex(p => !S.parts[p.id]);
+    const vis = [...(ni < 0 ? list : list.slice(0, ni + 1)), ...PARTS[slot].filter(p => p.special && S.parts[p.id])];
+    return `<h3>${SLOT_PLURAL[slot]} <small>${PARTS[slot].filter(p => S.parts[p.id]).length} collected</small></h3><div class="coll">${vis.map(p => `<div class="ci ${S.parts[p.id] ? '' : 'unk'} ${p.special ? 'sp' : ''}" data-tip="${esc(p.name + '|' + partStatLine(p) + (S.parts[p.id] ? (p.desc ? '|' + p.desc : '') : '|Next to unlock'))}"><img src="${partIcon(p.id)}"></div>`).join('')}<div class="ci more">?</div></div>`;
+  }).join('') + `<h3>Attachments <small>${Object.keys(S.atts).length} owned</small></h3><div class="coll">${ATTACHMENTS.filter(a => S.atts[a.id] || a.stage <= S.stage).map(a => `<div class="ci emoji ${S.atts[a.id] ? '' : 'unk'}" data-tip="${esc(a.name + '|' + a.desc)}">${attEmoji(a)}</div>`).join('')}</div>`;
   TABS.stats = () => { const s = ST; const pc = v => `+${Math.round((v - 1) * 100)}%`;
     const items = [['Tool power', s.power], ['Blade hardness', s.hard], ['Damage', pc(s.dmg)], ['Swing speed', pc(s.speed)], ['Crit chance', Math.round(s.crit * 100) + '%'], ['Crit damage', '×' + s.critDmg.toFixed(2)], ['Log yield', pc(s.yield)], ['Log value', pc(s.value)], ['XP gain', pc(s.xp)], ['Event chance', pc(s.event)], ['Rare drop luck', pc(s.luck)], ['Hunting damage', pc(s.huntDmg)], ['Animal chance', pc(s.animal)], ['Move speed', pc(s.move)], ['Acorn spawns', pc(s.acorn)], ['Pet damage', pc(s.petDmg)], ['Damage taken', '-' + Math.round(s.armor * 100) + '%'], ['Respawn time', s.respawnTime.toFixed(1) + 's'], ['Max trees', s.maxTrees], ['Max health', s.maxHp]];
     const st = S.stats;
     const life = [['Trees chopped', S.chopped], ['Logs cut', st.logsCut], ['Animals hunted', S.hunted], ['Pets tamed', st.tamed], ['Coins earned', fmt(st.coinsEarned)], ['Random events', st.events], ['Chests opened', st.chests], ['Rare parts found', st.partsFound], ['Golden trees', st.golden], ['Play time', Math.floor(S.playTime / 3600) + 'h ' + Math.floor(S.playTime % 3600 / 60) + 'm']];
     return `<h3>Your stats</h3><div class="stgrid">${items.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div><h3>Lifetime</h3><div class="stgrid">${life.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`; };
+
+  // ---- Land shaping
+  const zoneLevels = (lst, lvlFn, act, kind) => { const vis = lst.filter(z => z.stage <= S.stage); return vis.map(z => {
+    const l = lvlFn(z.id), max = l >= z.max, c = upgCost(z, l);
+    return `<div class="row ${l ? 'own' : ''}"><div class="ri emoji">${z.icon}</div><div class="rn"><b>${esc(z.name)} <span class="lv">${l}/${z.max}</span></b><small>${esc(kind === 'land' ? z.desc(l) : z.desc)}${kind === 'land' ? ` · ${l ? l + 1 : 0} patch${l ? 'es' : 'es'} on the map${l < z.max ? ` → ${l + 2}` : ''}` : ` · +5% animal chance per level`}</small><div class="pips">${Array.from({ length: z.max }, (_, i) => `<i class="${i < l ? 'on' : ''}"></i>`).join('')}</div></div>
+      ${max ? '<div class="maxed">MAXED</div>' : `<div class="rv">${costHTML(c)}</div><button class="btn ${S.coins >= c ? '' : 'dis'}" data-act="${act}" data-id="${z.id}">${l ? 'Upgrade' : kind === 'land' ? 'Plant' : 'Build'}</button>`}</div>`;
+  }).join('') + hiddenNote(lst.length - vis.length, kind === 'land' ? 'kinds of land' : 'lures'); };
+  TABS.land = () => `<div class="note">Fern shapes patches of land around the forest. When a tree sprouts on a patch, it gets that patch's gift. About ${Math.round(zoneSpawnChance() * 100)}% of new trees currently grow on a patch. Hover a tree to see what it's growing on.</div>` + zoneLevels(LAND, landLvl, 'land', 'land');
+  TABS.lures = () => `<div class="note">Lures are built around camp and bring certain animals to your trees more often. Every level also raises the chance of any animal appearing by 5%.</div>` + zoneLevels(LURES, lureLvl, 'lure', 'lure');
 
   // ---------- ACTIONS ----------
   const ACT = {
@@ -2058,6 +2355,8 @@ const UI = (() => {
     openInv: () => openPanel('inv', 'logs'),
     sell: (d) => { const v = Math.floor(S.logs[d.id] * TREE[d.id].value * ST.value); addCoins(v); S.logs[d.id] = 0; SFX.coins(); afterSell(v); },
     sellAll: () => { let v = 0; for (const k in S.logs) { v += Math.floor(S.logs[k] * TREE[k].value * ST.value); S.logs[k] = 0; } addCoins(v); SFX.coins(); afterSell(v); },
+    land: (d) => { const z = LANDD[d.id], l = landLvl(d.id), c = upgCost(z, l); if (l >= z.max || S.coins < c) return; S.coins -= c; S.land[d.id] = l + 1; buildGround(); for (const t of W.trees) { const zz = zoneAt(t.x, t.y); t.zone = zz ? zz.type : null; } SFX.rare(); banner(l ? 'LAND IMPROVED!' : 'NEW LAND!', `${z.name} is now level ${l + 1} — ${l + 2} patches in the forest`, '#9fe870'); rerender(); },
+    lure: (d) => { const z = LURED[d.id], l = lureLvl(d.id), c = upgCost(z, l); if (l >= z.max || S.coins < c) return; S.coins -= c; S.lures[d.id] = l + 1; calcStats(); SFX.buy(); banner(l ? 'LURE UPGRADED!' : 'LURE BUILT!', `${z.name} level ${l + 1} — ${z.desc}`, '#c0ff9a'); rerender(); },
     upg: (d) => { const u = UPG[d.id], l = lvlOf(d.id), c = upgCost(u, l); if (l >= u.max || S.coins < c) return; S.coins -= c; S.upg[d.id] = l + 1; calcStats(); SFX.buy(); feed(`⬆ ${u.name} upgraded to level ${l + 1}!`); if (d.id === 'maxTrees' && S.quest === 3) advanceQuest(4); if (d.id === 'kennel') syncPets(); rerender(); },
     buyPart: (d) => { const p = PART[d.id]; if (!canAfford(p.cost, p.logs)) return; pay(p.cost, p.logs); S.parts[p.id] = true; SFX.buy(); banner('NEW PART!', `${p.name} added to your collection`, '#7ad0ff', partIcon(p.id)); rerender(); },
     treat: (d) => { const n = +d.n, c = TREAT_COST(S.stage) * n; if (S.coins < c) return; S.coins -= c; S.treats += n; SFX.buy(); rerender(); },
@@ -2072,7 +2371,7 @@ const UI = (() => {
       const t = { uid: S.nextUid++, name, type: craftSel.type, parts: Object.assign({}, craftSel.parts), sharpen: 0, balance: 0, att: [] };
       S.tools.push(t); S.equipped = t.uid; calcStats(); SFX.rare();
       banner('TOOL CRAFTED!', `${name} is now equipped`, '#ffd34d', toolIcon(t));
-      if (S.quest === 5) advanceQuest(6);
+      if (S.quest === 5) advanceQuest(6); S.flags.crafted = true;
       panel.tab = 'rack'; rerender();
     },
     equip: (d) => { S.equipped = +d.uid; calcStats(); SFX.blip(); rerender(); },
@@ -2085,7 +2384,7 @@ const UI = (() => {
     petOff: (d) => { S.activePets = S.activePets.filter(u => u !== +d.uid); syncPets(); rerender(); },
     petRelease: (d) => { const p = S.pets.find(x => x.uid === +d.uid); if (!confirm(`Release your ${p.name} back into the wild?`)) return; S.pets = S.pets.filter(x => x !== p); S.activePets = S.activePets.filter(u => u !== p.uid); syncPets(); rerender(); },
   };
-  function afterSell(v) { feed(`💰 Sold logs for ${fmt(v)} coins!`); if (S.quest === 2) advanceQuest(3); rerender(); }
+  function afterSell(v) { feed(`💰 Sold logs for ${fmt(v)} coins!`); if (S.quest === 2) advanceQuest(3); if (!S.flags.firstSale && v > 0) { S.flags.firstSale = true; checkUnlocks(); } rerender(); }
 
   // ---------- TOOLTIP ----------
   function showTip(el, e) { const [t, a, b] = el.dataset.tip.split('|'); const tip = $('#tip'); tip.innerHTML = `<b>${esc(t)}</b>${a ? `<div>${esc(a)}</div>` : ''}${b ? `<div class="dim">${esc(b)}</div>` : ''}`; tip.classList.add('show'); moveTip(e); }
@@ -2101,12 +2400,14 @@ const UI = (() => {
       <button class="btn big" data-pz="save">Save Game</button>
       <button class="btn big" data-pz="notes">Patch Notes</button>
       <button class="btn big" data-pz="help">Controls</button>
+      <button class="btn big" data-pz="touch">📱 Touch controls: ${TOUCH.on ? 'On' : 'Off'}</button>
       <button class="btn big" data-pz="mute">${SFX.muted ? '🔇 Sound: Off' : '🔊 Sound: On'}</button>
       <button class="btn big red" data-pz="quit">Save & Quit to Title</button>
       <div class="dim">Slot ${S.slot} · autosaves every 30 seconds</div></div>`;
   }
   function showHelp() {
     dialogue({ who: 'smith', name: 'Hilda', pages: [
+      'On a phone or iPad: drag the left side of the screen to walk, hold the axe button to chop (or tap a tree), and use the buttons for talking, taming and acorns.',
       'WASD / Arrows to walk. Click (or hold) the mouse or hold SPACE to chop the nearest tree or hit an animal.',
       'E talks to people and reads the notice board. F offers a treat to tameable animals 🐾. R uses a Growth Acorn.',
       '1–5 swap tools. I opens your inventory, B the Bestiary, P your pets, T your Tool Rack. ESC pauses the game.',
@@ -2125,6 +2426,7 @@ const UI = (() => {
         if (k === 'notes') { togglePause(false); openPatchNotes(); }
         if (k === 'help') { togglePause(false); showHelp(); }
         if (k === 'mute') { SFX.muted = !SFX.muted; togglePause(true); }
+        if (k === 'touch') { Touch.set(!TOUCH.on); togglePause(true); }
         if (k === 'quit') { Save.write(true); togglePause(false); closePanel(); clearBanners(); Title.show(); }
         return; }
       const a = e.target.closest('[data-act]');
@@ -2157,14 +2459,14 @@ const UI = (() => {
     if (e.code === 'KeyF') { tryTame(); return true; }
     if (e.code === 'KeyR') { useAcorn(); return true; }
     if (e.code === 'KeyI') { openPanel('inv', 'logs'); return true; }
-    if (e.code === 'KeyB') { openPanel('inv', 'best'); return true; }
-    if (e.code === 'KeyP') { openPanel('inv', 'pets'); return true; }
+    if (e.code === 'KeyB') { if (S.npcs.hunter) openPanel('inv', 'best'); return true; }
+    if (e.code === 'KeyP') { if (S.npcs.hunter) openPanel('inv', 'pets'); return true; }
     if (e.code === 'KeyT') { openPanel('inv', 'rack'); return true; }
     if (e.code === 'KeyN') { openPatchNotes(); return true; }
     if (/^Digit[1-5]$/.test(e.code)) { const t = S.tools[+e.code.slice(5) - 1]; if (t) { S.equipped = t.uid; calcStats(); refreshHUD(); feed(`Equipped ${t.name}`); } return true; }
     return false;
   }
-  function openPatchNotes() { S && (S.seenNotes = true); Notes.show(); }
+  function openPatchNotes() { if (S) S.notesSeen = GAME_VERSION; Notes.show(); }
 
   return {
     init, clearBanners, refreshHUD, updatePrompt, feed, banner, tickBanners, stageBanner, talk, dialogue, tickDialogue, openPanel, closePanel, onKey, togglePause, openPatchNotes, showHelp,
@@ -2188,6 +2490,12 @@ const Save = {
 };
 function migrate(d) {
   const base = newSaveData(d.slot);
+  if (!d.npcs) { // save from Update 1 — let NPCs arrive based on progress so far
+    const sold = (d.stats && d.stats.coinsEarned) > 0;
+    d.npcs = { smith: true, merchant: true, ranger: sold, hunter: sold && d.chopped >= 20, forester: false };
+    d.met = { smith: true, merchant: true, ranger: sold, hunter: !!d.hunterMet };
+    d.flags = { firstSale: sold, acorn: (d.acorns || 0) > 0 || !!(d.upg && d.upg.acorns), event: (d.stats && d.stats.events) > 0, hurt: true, crafted: (d.tools || []).length > 1 };
+  }
   for (const k in base) if (d[k] === undefined) d[k] = base[k];
   for (const k in base.stats) if (d.stats[k] === undefined) d.stats[k] = 0;
   return d;
@@ -2203,11 +2511,11 @@ const Title = {
   hide() { this.open = false; $('#title').classList.add('hidden'); },
   render() {
     const el = $('#title');
-    const logo = `<div class="logo"><div class="lg1">TREASURE</div><div class="lg2">LOGS</div><div class="lgsub">${GAME_VERSION} · The First Swing</div></div>`;
+    const logo = `<div class="logo"><div class="lg1">TREASURE</div><div class="lg2">LOGS</div><div class="lgsub">${GAME_VERSION} · ${GAME_SUBTITLE}</div></div>`;
     if (this.view === 'main') {
       el.innerHTML = `${logo}<div class="tmenu"><button class="btn big gold" data-t="play">▶ Play</button><button class="btn big" data-t="notes">📰 Patch Notes</button><button class="btn big" data-t="help">🎮 How to Play</button></div><div class="tfoot">Made for Taaha's Arcade · Saves are stored in this browser</div>`;
     } else if (this.view === 'help') {
-      const rows = [['WASD / Arrows', 'Walk around the forest'], ['Click / hold Space', 'Chop the nearest tree or hit an animal'], ['E', 'Talk to people, read the Notice Board'], ['F', 'Offer a treat to a 🐾 animal to tame it'], ['R', 'Use a Growth Acorn (speeds up respawns)'], ['1–5', 'Swap between saved tools'], ['I / B / P / T', 'Inventory, Bestiary, Pets, Tool Rack'], ['N', 'Patch notes'], ['Esc', 'Pause, save and quit']];
+      const rows = [['Phone / iPad', 'Drag the left side to walk, hold 🪓 to chop, or tap a tree'], ['WASD / Arrows', 'Walk around the forest'], ['Click / hold Space', 'Chop the nearest tree or hit an animal'], ['E', 'Talk to people, read the Notice Board'], ['F', 'Offer a treat to a 🐾 animal to tame it'], ['R', 'Use a Growth Acorn (speeds up respawns)'], ['1–5', 'Swap between saved tools'], ['I / B / P / T', 'Inventory, Bestiary, Pets, Tool Rack'], ['N', 'Patch notes'], ['Esc', 'Pause, save and quit']];
       el.innerHTML = `${logo}<div class="helpbox"><h3>How to Play</h3><p>Chop trees for logs, sell them to Pip, and spend coins on better tool parts, permits for new trees and upgrades. Chop enough trees to unlock new stages of the forest!</p><div class="ctrl">${rows.map(([k, v]) => `<div><kbd>${k}</kbd><span>${v}</span></div>`).join('')}</div></div><div class="tmenu trow"><button class="btn" data-t="back">← Back</button></div>`;
     } else {
       const cards = [];
@@ -2341,7 +2649,7 @@ const Cine = (() => {
     if (!active) return;
     t += dt; const s = scenes[idx];
     chars = Math.min(s.text.length, chars + dt * 38);
-    $('#cine-text').textContent = s.text.slice(0, Math.floor(chars));
+    const n = Math.floor(chars); $('#cine-text').innerHTML = esc(s.text.slice(0, n)) + '<span class="ghost">' + esc(s.text.slice(n)) + '</span>';
     const c = cv(), x = c.getContext('2d'); const w = c.width / VIEW.dpr, h = c.height / VIEW.dpr;
     x.setTransform(VIEW.dpr, 0, 0, VIEW.dpr, 0, 0);
     s.draw(x, w, h, t);
@@ -2354,7 +2662,7 @@ const Cine = (() => {
 
 // ---------------- PATCH NOTES ----------------
 const Notes = (() => {
-  let open = false, imgs = null;
+  let open = false, imgs = null, imgs2 = null, ver = 2;
   function bg(c, w, h, stage) {
     const st = STAGES[(stage || 1) - 1]; const r = rng(99 + (stage || 1));
     c.fillStyle = st.grass[0]; c.fillRect(0, 0, w, h);
@@ -2420,7 +2728,7 @@ const Notes = (() => {
     ];
     const ul = (a) => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
     return `<div class="pn-wrap">
-      <header class="pn-hero"><img src="${imgs.hero}" alt=""><div class="pn-hero-t"><div class="pn-k">PATCH NOTES</div><h1>Treasure Logs — ${GAME_VERSION}</h1><div class="pn-sub">The First Swing · Initial release</div></div></header>
+      <header class="pn-hero"><img src="${imgs.hero}" alt=""><div class="pn-hero-t"><div class="pn-k">PATCH NOTES</div><h1>Treasure Logs — Update 1</h1><div class="pn-sub">The First Swing · Initial release</div></div></header>
       <p class="lead">Welcome to <b>Treasure Logs</b>! Grab Grandpa's old axe, clear the forest, and discover what's hidden inside the logs. This first update brings the entire foundation of the game — here's everything that's in it.</p>
       <h2 class="ov">Overview</h2>
       <div class="ovlist">${overview.map(([id, t, d]) => `<a class="ovi" data-jump="${id}"><b>${t}</b><span>${d}</span></a>`).join('')}</div>
@@ -2444,27 +2752,134 @@ const Notes = (() => {
       <div class="ctrl">${[['WASD / Arrows', 'Move'], ['Click / Space', 'Chop & hunt (hold)'], ['E', 'Talk / interact'], ['F', 'Tame animal'], ['R', 'Use Growth Acorn'], ['1–5', 'Swap tools'], ['I', 'Inventory'], ['B', 'Bestiary'], ['P', 'Pets'], ['T', 'Tool Rack'], ['N', 'Patch notes'], ['Esc', 'Pause']].map(([k, v]) => `<div><kbd>${k}</kbd><span>${v}</span></div>`).join('')}</div>
       <p class="sign">Happy chopping! 🌲</p></div>`;
   }
-  function show() {
-    if (!imgs) imgs = makeImgs();
-    open = true; const el = $('#notes'); el.classList.remove('hidden');
-    el.innerHTML = `<button class="pn-close btn" data-nx="1">✕ Close</button><div class="pn-scroll">${html()}</div>`;
+  function makeImgs2() {
+    const zone = (x, type, px, py, r) => drawZone(x, { type, x: px, y: py, r: r || 100 }, 0);
+    const btn = (x, px, py, r, emo, lab, gold) => { const g = x.createLinearGradient(0, py - r, 0, py + r); g.addColorStop(0, gold ? '#ffe680' : '#f7dca0'); g.addColorStop(1, gold ? '#f2b52a' : '#e2b56c'); x.fillStyle = g; x.beginPath(); x.arc(px, py, r, 0, Math.PI * 2); x.fill(); x.strokeStyle = '#6b3a1e'; x.lineWidth = 3; x.stroke(); x.font = `${r * 0.8}px sans-serif`; x.textAlign = 'center'; x.fillStyle = '#000'; x.fillText(emo, px, py + r * 0.25); if (lab) { x.font = '900 9px Nunito, sans-serif'; x.fillStyle = '#5a2e10'; x.fillText(lab, px, py + r * 0.72); } };
+    const bannerMock = (x, px, py, t1, t2, col) => { x.fillStyle = 'rgba(20,12,6,0.92)'; rrect(x, px - 230, py - 30, 460, 60, 12); x.fill(); x.strokeStyle = col; x.lineWidth = 3; rrect(x, px - 230, py - 30, 460, 60, 12); x.stroke(); txt(x, t1, px, py - 4, col, 22); txt(x, t2, px, py + 18, '#fff3d6', 13); };
+    return {
+      hero: snap((x, w, h) => { bg(x, w, h, 2); zone(x, 'rich', 170, 200, 110); zone(x, 'meadow', 560, 190, 110); tr(x, 'maple', 170, 205, 1); tr(x, 'pine', 560, 200, 0.95); drawLure(x, 'berry', 360, 250, 1, 2); drawHuman(x, 420, 270, NPC_LOOKS.forester, 0); player(x, 300, 275, { type: 'axe', parts: { handle: 'h_oak', binder: 'r_iron', blade: 'b_iron' } }, 0); drawAnimal(x, ANIMAL.fox, 640, 270, -1, 1, { scale: 1.4 }); txt(x, 'Rich Soil bonus!', 170, 70, '#9fe870', 16); txt(x, '+5 Maple Logs', 170, 92, '#f5e6c0', 16); }),
+      story: snap((x, w, h) => { x.fillStyle = '#120c08'; x.fillRect(0, 0, w, h); x.fillStyle = '#2a1e18'; x.fillRect(w / 2 - 1, 0, 2, h);
+        const full = 'Old Bram Ashvale was the finest lumberjack', part = 'Old Bram Ashvale was the fin';
+        x.font = '600 17px "Pixelify Sans", Nunito, sans-serif'; x.textAlign = 'center';
+        txt(x, 'BEFORE', w / 4, 40, '#ff7a6a', 18); txt(x, 'AFTER', w * 3 / 4, 40, '#9fe870', 18);
+        const F = '600 17px "Pixelify Sans", Nunito, sans-serif'; x.font = F; x.fillStyle = '#fff3d6'; x.textAlign = 'center'; x.fillText(part, w / 4, 140); x.fillStyle = 'rgba(255,243,214,0.35)'; x.fillText(part.slice(0, 20), w / 4 + 22, 175); x.fillText(part.slice(0, 12), w / 4 + 48, 205);
+        txt(x, 'Centred text slid left as each letter appeared', w / 4, 260, '#ff9a8a', 12);
+        x.font = F; x.textAlign = 'left'; const fw = x.measureText(full).width; const sx = w * 3 / 4 - fw / 2; x.fillStyle = '#fff3d6'; x.fillText(part, sx, 160); x.setLineDash([3, 4]); x.strokeStyle = 'rgba(255,243,214,0.35)'; x.strokeRect(sx - 6, 140, fw + 12, 28); x.setLineDash([]);
+        txt(x, 'Space for the whole line is saved — words stay put', w * 3 / 4, 260, '#9fe870', 12); }),
+      touch: snap((x, w, h) => { bg(x, w, h, 1); tr(x, 'oak', 330, 200, 1); tr(x, 'birch', 560, 170, 0.9); player(x, 380, 210, { type: 'axe', parts: { handle: 'h_ash', binder: 'r_leather', blade: 'b_copper' } }, 0.5, -1); txt(x, '12', 330, 90, '#fff', 16);
+        x.fillStyle = 'rgba(255,243,214,0.18)'; x.beginPath(); x.arc(90, 220, 52, 0, Math.PI * 2); x.fill(); x.strokeStyle = 'rgba(255,243,214,0.6)'; x.lineWidth = 3; x.stroke(); btn(x, 110, 205, 24, '', null);
+        btn(x, 650, 240, 42, '🪓', 'Chop', true); btn(x, 575, 255, 27, '💬', 'Talk'); btn(x, 590, 190, 27, '🐾', 'Tame'); btn(x, 650, 168, 27, '🌰', '3'); txt(x, 'Drag to walk', 90, 290, '#fff', 13); txt(x, 'Hold to chop · or tap a tree', 520, 292, '#fff', 13); }),
+      grow: snap((x, w, h) => { x.fillStyle = '#16200f'; x.fillRect(0, 0, w, h);
+        [[1, 'Stage 1'], [3, 'Stage 3'], [6, 'Stage 6+']].forEach(([st, lab], i) => { const cx = 130 + i * 230, cy = 150, W0 = 190, H0 = W0 * WORLD_H / WORLD_W; x.fillStyle = '#244018'; x.fillRect(cx - W0 / 2, cy - H0 / 2, W0, H0); for (let k = 0; k < 60; k++) circle(x, cx - W0 / 2 + (k * 37 % W0), cy - H0 / 2 + (k * 53 % H0), 7, '#1a3012'); const f = BOUND_F[st - 1]; x.fillStyle = STAGES[st - 1].grass[0]; x.fillRect(cx - W0 * f / 2, cy - H0 * f / 2, W0 * f, H0 * f); x.fillStyle = STAGES[st - 1].path; x.beginPath(); x.ellipse(cx, cy, 24, 18, 0, 0, Math.PI * 2); x.fill(); circle(x, cx, cy, 4, '#ff3b3b'); x.strokeStyle = '#c9a26b'; x.lineWidth = 2; x.strokeRect(cx - W0 / 2, cy - H0 / 2, W0, H0); txt(x, lab, cx, cy + H0 / 2 + 24, '#ffd34d', 16); if (i < 2) txt(x, '➜', cx + 115, cy + 6, '#fff', 24); });
+        txt(x, 'The forest grows with every stage', w / 2, 36, '#fff', 18); }),
+      zones: snap((x, w, h) => { bg(x, w, h, 3); const zs = ['rich', 'meadow', 'sunny', 'moss', 'fairy']; zs.forEach((z, i) => { const px = 75 + i * 142; zone(x, z, px, 160, 62); drawZone(x, { type: z, x: px, y: 160, r: 62 }, 1.5, true); txt(x, LANDD[z].name, px, 262, '#fff', 14); txt(x, ['×1.5 logs', '×2 animals', '×2 events', 'tameable pets', '×3 rare drops'][i], px, 282, '#ffe8b0', 12); }); }),
+      soil: snap((x, w, h) => { bg(x, w, h, 2); zone(x, 'rich', 300, 210, 130); tr(x, 'oak', 300, 215, 1.1); player(x, 360, 225, { type: 'axe', parts: { handle: 'h_oak', binder: 'r_copper', blade: 'b_iron' } }, 0.8, -1); tr(x, 'oak', 600, 220, 0.95); txt(x, 'Oak · Rich Soil', 300, 255, '#fff', 13); txt(x, 'Oak', 600, 255, '#fff', 13); txt(x, '+4 Oak Logs', 300, 70, '#f5e6c0', 17); txt(x, 'Rich Soil bonus!', 300, 48, '#9fe870', 14); txt(x, '+2 Oak Logs', 600, 70, '#f5e6c0', 17); }),
+      lures: snap((x, w, h) => { bg(x, w, h, 4); LURES.forEach((L, i) => drawLure(x, L.id, 70 + i * 116, 170, 1, Math.min(5, i + 1))); drawAnimal(x, ANIMAL.rabbit, 100, 240, -1, 0, { scale: 1.3 }); drawAnimal(x, ANIMAL.deer, 200, 255, 1, 0, { scale: 1.2 }); drawAnimal(x, ANIMAL.fox, 300, 250, -1, 0, { scale: 1.3 }); drawAnimal(x, ANIMAL.owl, 420, 110, 1, 0, { scale: 1.2 }); drawAnimal(x, ANIMAL.wolf, 530, 255, 1, 0, { scale: 1.3 }); drawAnimal(x, ANIMAL.salamander, 650, 245, -1, 0, { scale: 1.4 }); txt(x, 'Build lures to bring the animals you want', w / 2, 36, '#fff', 17); }),
+      npcs: snap((x, w, h) => { bg(x, w, h, 2); x.fillStyle = STAGES[1].path; x.beginPath(); x.ellipse(w / 2, 220, 330, 90, 0, 0, Math.PI * 2); x.fill();
+        drawBuilding(x, { kind: 'ranger', x: 70, y: 110, w: 150, h: 115 }, 1); drawBuilding(x, { kind: 'hunter', x: 290, y: 125, w: 130, h: 105 }, 1); drawBuilding(x, { kind: 'garden', x: 500, y: 140, w: 105, h: 92 }, 1);
+        drawHuman(x, 150, 270, NPC_LOOKS.ranger, 0); drawHuman(x, 360, 270, NPC_LOOKS.hunter, 0); drawHuman(x, 560, 270, NPC_LOOKS.forester, 0);
+        for (let i = 0; i < 24; i++) circle(x, 553 + Math.cos(i) * (40 + i * 2), 200 + Math.sin(i * 1.7) * 30, 2.5, i % 2 ? '#fff' : '#9fe870');
+        bannerMock(x, w / 2, 48, 'NEW ARRIVAL!', 'Fern the Forester planted a garden — shape the land!', '#9fe870'); }),
+      reveal: snap((x, w, h) => { x.fillStyle = '#fff3d0'; x.fillRect(0, 0, w, h); txt(x, 'Blades (Bits)', 120, 34, '#7a3a10', 20);
+        const row = (y, id, name, right, col) => { x.fillStyle = col; rrect(x, 30, y, w - 60, 52, 8); x.fill(); const ic = new Image(); x.save(); x.translate(60, y + 26); x.fillStyle = PART[id].color; x.beginPath(); x.moveTo(-12, -6); x.lineTo(5, -16); x.quadraticCurveTo(15, 0, 5, 16); x.lineTo(-12, 6); x.fill(); x.restore(); x.textAlign = 'left'; x.font = '800 16px Nunito, sans-serif'; x.fillStyle = '#3a2412'; x.fillText(name, 95, y + 32); txt(x, right, w - 120, y + 32, right.startsWith('✓') ? '#9fe870' : '#ffd34d', 15); };
+        row(52, 'b_rusty', 'T1 Rusty Bit', '✓ In collection', '#e8f6cc'); row(112, 'b_copper', 'T2 Copper Bit', '✓ In collection', '#e8f6cc'); row(172, 'b_iron', 'T3 Iron Bit   NEXT', '🪙 900 + 25 Birch', '#fbe8bd');
+        x.setLineDash([6, 5]); x.strokeStyle = '#c9a26b'; x.lineWidth = 2; rrect(x, 30, 236, w - 60, 44, 8); x.stroke(); x.setLineDash([]); txt(x, '🔒 5 stronger blades — buy the next one to reveal it', w / 2, 264, '#7a5a3a', 15); }),
+    };
+  }
+  function htmlU2() {
+    const sec = (id, title, img, body) => `<section id="pn-${id}"><h2>${title}</h2>${img ? `<figure><img src="${imgs2[img]}" alt=""><figcaption>${title}</figcaption></figure>` : ''}${body}</section>`;
+    const ul = (a) => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
+    const overview = [
+      ['touch', '📱 Phone & iPad Controls', 'Play on touch screens with a joystick, action buttons and tap-to-chop.'],
+      ['grow', '🌱 The Growing Forest', 'You now start in a smaller clearing that grows bigger with every stage.'],
+      ['land', '🟫 Land Shaping', 'Fern plants Rich Soil, Meadows, Sunny Glades, Mossy Hollows and Fairy Rings, each giving trees on them a bonus.'],
+      ['lures', '🪤 Animal Lures', 'Rowan builds six lures around camp that bring specific animals to you.'],
+      ['npcs', '🏕 New Arrivals', 'Camp starts with just Hilda and Pip — everyone else moves in one by one as you progress.'],
+      ['reveal', '🔒 Discover As You Go', 'Shops and menus only show what you\'re close to unlocking, so there\'s always something new.'],
+      ['upgrades', '⬆ New Upgrades', 'Sapling Nursery (instant regrowth) and the Lumber Compass.'],
+      ['story', '📖 Smoother Story Text', 'Typewriter text in the intro and dialogue no longer jumps around as it types.'],
+    ];
+    return `<div class="pn-wrap">
+      <header class="pn-hero"><img src="${imgs2.hero}" alt=""><div class="pn-hero-t"><div class="pn-k">PATCH NOTES</div><h1>Treasure Logs — Update 2</h1><div class="pn-sub">The Growing Forest</div></div></header>
+      <p class="lead">The forest is waking up! <b>Update 2</b> makes the world start small and grow with you, adds new ways to shape the land and attract animals, brings Treasure Logs to phones and iPads, and keeps the surprises hidden until you've earned them.</p>
+      <h2 class="ov">Overview</h2>
+      <div class="ovlist">${overview.map(([id, t, d]) => `<a class="ovi" data-jump="${id}"><b>${t}</b><span>${d}</span></a>`).join('')}</div>
+      <h2 class="ov">Main Features</h2>
+      ${sec('touch', '📱 Phone & iPad Controls', 'touch', `<p>Treasure Logs is now fully playable on touch screens. Touch controls switch on automatically on phones and tablets, and can be toggled in the pause menu.</p>${ul(['<b>Joystick</b> — put your thumb anywhere on the left side of the screen and drag to walk', '<b>Chop button</b> — hold the big 🪓 button to keep chopping or hunting, or simply tap-and-hold on a tree', '<b>Talk</b>, <b>Tame</b> and <b>Acorn</b> buttons, which light up when there\'s something to use them on', 'The minimap moves to the top right and the menus, dialogue and hotbar shrink to fit smaller screens', 'Phones held upright get a gentle reminder to turn sideways'])}`)}
+      ${sec('grow', '🌱 The Growing Forest', 'grow', `<p>You no longer start with the whole forest. Your first clearing is a little over half the old size, surrounded by thick woods.</p>${ul(['Every new stage pushes the treeline back and the clearing grows — reaching full size at Stage 6', 'Ponds and paths that were hidden in the woods come into view as the forest opens up', 'Trees, acorns and animals only appear inside the clearing, so less walking early on', 'The minimap now shows just the part of the forest you can explore'])}`)}
+      ${sec('land', '🟫 Land Shaping', 'zones', `<p>Meet <b>Fern the Forester</b>! She arrives at Stage 2 and can shape patches of land across your forest. When a tree happens to sprout on a patch, it gets that patch's gift — and the tree's name shows which land it's growing on.</p>${ul(['<b>Rich Soil</b> 🟫 — darker, fertile grass. Trees growing there drop ×1.5 logs (up to ×2.1)', '<b>Wildflower Meadow</b> 🌼 — flowers and butterflies. Trees there are twice as likely to have an animal', '<b>Sunny Glade</b> ☀ — warm light beams. Trees there are twice as likely to trigger a random event', '<b>Mossy Hollow</b> 🍃 — animals from these trees are 3× more likely to be tameable and easier to tame', '<b>Fairy Ring</b> 🍄 — a ring of glowing mushrooms. Rare tool parts are 3× more likely to drop', 'Each kind has 5 levels — every level adds another patch to the map and makes the gift stronger', 'The more land you shape, the more often new trees grow on a patch (up to about half of them)'])}<figure><img src="${imgs2.soil}" alt=""><figcaption>The same Oak tree, on and off Rich Soil</figcaption></figure>`)}
+      ${sec('lures', '🪤 Animal Lures', 'lures', `<p>Rowan can now build <b>lures</b> around camp. Each one makes a group of animals turn up much more often — even animals that don't normally live in your current trees.</p>${ul(['<b>Burrow Mound</b> — rabbits, squirrels, hedgehogs, badgers, beavers, raccoons', '<b>Salt Lick</b> — deer, moose, crystal stags', '<b>Berry Bramble</b> — foxes, boars, bears, raccoons', '<b>Bird Feeder</b> — owls, woodpeckers, spirit owls', '<b>Predator Totem</b> — wolves, lynx, bears, badgers', '<b>Warm Hearthstone</b> — ember salamanders and frost foxes', 'Every lure level also adds +5% chance for any animal to appear', 'Built lures appear in camp with their level shown'])}`)}
+      ${sec('npcs', '🏕 New Arrivals', 'npcs', `<p>The camp starts quiet: just <b>Hilda</b> (who gives you your first axe) and <b>Pip</b> (who buys your logs). The rest of the camp moves in as you make progress, with a big arrival announcement each time.</p>${ul(['<b>Warden Elm</b> opens the Ranger Hut after you sell wood for the first time', '<b>Rowan the Hunter</b> sets up after you\'ve chopped 20 trees — and that\'s when animals start bolting out of trees', '<b>Fern the Forester</b> (new!) plants her garden when you reach Stage 2', 'New characters have a "!" over their heads until you say hello', 'Already playing? Characters you\'ve earned will already be in your camp when you load your save, and Fern will arrive when you\'re at Stage 2 or beyond'])}`)}
+      ${sec('reveal', '🔒 Discover As You Go', 'reveal', `<p>Most of the game now stays hidden until you're close to it, so every unlock is a surprise.</p>${ul(['Shops only show the parts you own plus the <b>next tier</b> — buy it to reveal the one after', 'Rare ★ parts stay secret until you find one, with a rumour line hinting that one exists', 'Camp upgrades appear when they become useful — e.g. Acorn Magnet after your first acorn, Hearty Stew after your first injury, Lucky Stars after your first random event', 'Permits only list trees from the stages you\'ve reached', 'Attachments, the Bestiary, Pets, Treats and the Hilda/Pip menu options unlock as you go', 'Locked sections show how many things are still left to discover'])}`)}
+      ${sec('upgrades', '⬆ New Upgrades', null, `${ul(['<b>Sapling Nursery</b> 🪴 (Pip, Stage 2) — up to a 30% chance that a felled tree regrows instantly', '<b>Lumber Compass</b> 🧭 (Pip) — a glowing arrow beside you points to the nearest tree (or treasure chest!)', 'Plus all of Fern\'s 5 land types and Rowan\'s 6 lures above, each with 5 levels'])}`)}
+      ${sec('story', '📖 Smoother Story Text', 'story', `<p>In the opening story, the text used to be re-centred every time a letter appeared, so the words slid sideways and were hard to read while typing. Now the space for the whole line is saved first and letters fill in where they belong. The same fix applies to the dialogue boxes, so words never jump to the next line halfway through being typed.</p>`)}
+      <h2 class="ov">Other Changes</h2>
+      ${ul(['Patch notes now have tabs for each update', 'The Notice Board glows with a "!" whenever there are new patch notes', 'Hovering a tree shows the land it\'s growing on (e.g. "Oak · Rich Soil")', 'Animal Den events give bonus logs instead of animals until Rowan arrives', 'The pause menu has a toggle for touch controls', 'Saves from Update 1 load straight in'])}
+      <p class="sign">Happy chopping! 🌲</p></div>`;
+  }
+  function render() {
+    const el = $('#notes');
+    const body = ver === 2 ? htmlU2() : html();
+    el.innerHTML = `<button class="pn-close btn" data-nx="1">✕ Close</button><div class="pn-scroll"><div class="pn-wrap pn-tabwrap"><div class="pn-vtabs"><button class="${ver === 2 ? 'on' : ''}" data-ver="2">Update 2 — The Growing Forest <span class="pn-badge">NEW</span></button><button class="${ver === 1 ? 'on' : ''}" data-ver="1">Update 1 — The First Swing</button></div></div>${body}</div>`;
     el.querySelector('.pn-scroll').scrollTop = 0;
+  }
+  function show(v) {
+    if (!imgs) imgs = makeImgs(); if (!imgs2) imgs2 = makeImgs2();
+    ver = v || 2; open = true; $('#notes').classList.remove('hidden'); render();
   }
   function close() { open = false; $('#notes').classList.add('hidden'); }
   document.addEventListener('click', (e) => {
     if (e.target.closest('[data-nx]')) close();
+    const v = e.target.closest('[data-ver]'); if (v && open) { ver = +v.dataset.ver; render(); }
     const j = e.target.closest('[data-jump]'); if (j) { const s = document.getElementById('pn-' + j.dataset.jump); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
   return { show, close, get open() { return open; } };
 })();
 
 // ================= TREASURE LOGS — BOOT & LOOP =================
+// ---------- touch controls (phone / iPad) ----------
+const Touch = (() => {
+  const R = 52; let joyId = null, cx = 0, cy = 0;
+  const isTouchDevice = () => (window.matchMedia && matchMedia('(pointer: coarse)').matches) || navigator.maxTouchPoints > 0;
+  function set(on) {
+    TOUCH.on = on; document.body.classList.toggle('touch', on);
+    try { localStorage.setItem('treasureLogs.touch', on ? '1' : '0'); } catch (e) {}
+    if (!on) { TOUCH.joy = false; TOUCH.chop = false; }
+    resize(); if (S && W) UI.refreshHUD();
+  }
+  function init() {
+    let pref = null; try { pref = localStorage.getItem('treasureLogs.touch'); } catch (e) {}
+    TOUCH.on = pref === null ? isTouchDevice() : pref === '1'; document.body.classList.toggle('touch', TOUCH.on);
+    const zone = $('#joyzone'), base = $('#joy'), knob = $('#joy-knob');
+    const move = (e) => { let dx = e.clientX - cx, dy = e.clientY - cy; const d = Math.hypot(dx, dy); if (d > R) { dx *= R / d; dy *= R / d; } knob.style.transform = `translate(${dx}px,${dy}px)`; TOUCH.joy = Math.hypot(dx, dy) / R > 0.18; TOUCH.vx = dx / R; TOUCH.vy = dy / R; };
+    zone.addEventListener('pointerdown', (e) => { if (joyId !== null) return; SFX.ensure(); joyId = e.pointerId; try { zone.setPointerCapture(e.pointerId); } catch (er) {} cx = e.clientX; cy = e.clientY; base.style.left = cx + 'px'; base.style.top = cy + 'px'; base.classList.add('on'); move(e); e.preventDefault(); });
+    zone.addEventListener('pointermove', (e) => { if (e.pointerId === joyId) move(e); });
+    const end = (e) => { if (e.pointerId !== joyId) return; joyId = null; TOUCH.joy = false; TOUCH.vx = TOUCH.vy = 0; base.classList.remove('on'); base.style.left = ''; base.style.top = ''; knob.style.transform = ''; };
+    zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);
+    const chop = $('#tb-chop');
+    chop.addEventListener('pointerdown', (e) => { SFX.ensure(); TOUCH.chop = true; try { chop.setPointerCapture(e.pointerId); } catch (er) {} chop.classList.add('down'); e.preventDefault(); });
+    const stop = () => { TOUCH.chop = false; chop.classList.remove('down'); };
+    chop.addEventListener('pointerup', stop); chop.addEventListener('pointercancel', stop);
+    const tap = (id, fn) => $(id).addEventListener('pointerdown', (e) => { e.preventDefault(); SFX.ensure(); if (GAME_RUNNING && !UI.isBlocking()) fn(); });
+    tap('#tb-use', () => interact()); tap('#tb-tame', () => tryTame()); tap('#tb-acorn', () => useAcorn());
+    $('#rotate-ok').addEventListener('click', () => document.body.classList.add('rotate-ok'));
+  }
+  function refresh() {
+    const it = getInteractable();
+    const use = $('#tb-use'); use.classList.toggle('dim', !it || it.kind === 'tame');
+    use.querySelector('small').textContent = it && it.kind === 'npc' ? it.o.name : it && it.kind === 'board' ? 'Notes' : 'Talk';
+    $('#tb-tame').style.display = S.npcs.hunter ? '' : 'none'; $('#tb-tame').classList.toggle('dim', !(it && it.kind === 'tame'));
+    $('#tb-acorn').style.display = S.flags.acorn || S.acorns ? '' : 'none'; $('#tb-acorn').querySelector('small').textContent = S.acorns;
+  }
+  return { init, set, refresh };
+})();
+
 function resize() {
   VIEW.dpr = Math.min(2, window.devicePixelRatio || 1);
   VIEW.w = innerWidth; VIEW.h = innerHeight;
   canvas.width = VIEW.w * VIEW.dpr; canvas.height = VIEW.h * VIEW.dpr;
   canvas.style.width = VIEW.w + 'px'; canvas.style.height = VIEW.h + 'px';
-  VIEW.zoom = Math.max(0.7, Math.min(1.35, Math.min(VIEW.w / 1150, VIEW.h / 760)));
+  VIEW.zoom = Math.max(TOUCH.on ? 0.6 : 0.7, Math.min(1.35, Math.min(VIEW.w / 1150, VIEW.h / 760)));
   if (Cine.active) Cine.size();
 }
 window.addEventListener('resize', resize);
@@ -2487,8 +2902,11 @@ window.addEventListener('keydown', (e) => {
 window.addEventListener('keyup', (e) => { keys[e.code] = false; });
 window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; mouse.down = false; });
 canvas.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.wx = cam.x + e.clientX / VIEW.zoom; mouse.wy = cam.y + e.clientY / VIEW.zoom; });
-canvas.addEventListener('mousedown', (e) => { SFX.ensure(); if (e.button === 0 && GAME_RUNNING && !UI.isBlocking()) { mouse.down = true; mouse.wx = cam.x + e.clientX / VIEW.zoom; mouse.wy = cam.y + e.clientY / VIEW.zoom; } });
-window.addEventListener('mouseup', () => { mouse.down = false; });
+canvas.addEventListener('pointerdown', (e) => { SFX.ensure(); if (e.button === 0 && GAME_RUNNING && !UI.isBlocking()) { mouse.down = true; mouse.touch = e.pointerType !== 'mouse'; mouse.wx = cam.x + e.clientX / VIEW.zoom; mouse.wy = cam.y + e.clientY / VIEW.zoom; } });
+window.addEventListener('pointerup', () => { mouse.down = false; });
+window.addEventListener('pointercancel', () => { mouse.down = false; });
+document.addEventListener('gesturestart', (e) => e.preventDefault());
+document.addEventListener('dblclick', (e) => e.preventDefault());
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 $('#title').addEventListener('click', (e) => Title.click(e));
 $('#cine').addEventListener('click', () => Cine.next());
@@ -2505,7 +2923,7 @@ function loop(now) {
   } catch (err) { console.error(err); }
   requestAnimationFrame(loop);
 }
-resize(); UI.init(); Title.show();
+Touch.init(); resize(); UI.init(); Title.show();
 requestAnimationFrame(loop);
 
 </script>
